@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d1b">
+  <meta name="description" content="Sahil Dev — Ecommerce design and development across Shopify, Neto/Maropost, WordPress, BigCommerce and DecoNetwork. Figma-first design, approval, development and launch.">
+  <meta property="og:title" content="Sahil Dev | Ecommerce Development & Design">
+  <meta property="og:description" content="Ecommerce design, development, pick slip and order template design, and custom CSS/JS solutions.">
+  <meta property="og:type" content="website">
+  <title>Sahil Dev | Ecommerce Development & Design</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root{
+      --bg:#070d1b;--bg2:#0a1224;--bg3:#101a31;--panel:#111b31;--panel2:#17223d;
+      --ink:#f7f8ff;--muted:#aeb9cf;--muted2:#8592ad;--line:rgba(181,194,228,.17);
+      --purple:#9048ff;--purple2:#bd79ff;--blue:#438cff;--cyan:#54d5e7;--green:#72e2ba;
+      --white:#fff;--shadow:0 18px 45px rgba(0,0,0,.28);--radius:18px;
+      --max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:78px}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    img{display:block;max-width:100%}
+    .container{width:min(var(--max),calc(100% - 64px));margin-inline:auto}
+    .section{position:relative;padding:42px 0}
+    .section-kicker{display:inline-flex;align-items:center;justify-content:center;padding:4px 12px;border-radius:999px;background:linear-gradient(100deg,rgba(143,71,255,.3),rgba(86,77,214,.28));border:1px solid rgba(185,139,255,.15);color:#d9c6ff;font-size:9px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+    .section-heading{text-align:center;margin:0 auto 24px;max-width:850px}
+    .section-heading h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.045em;line-height:1.14;margin:9px 0 5px;font-weight:850}
+    .section-heading p{font-size:11px;color:var(--muted);margin:0}
+    .gradient-text{background:linear-gradient(90deg,#b87cff,#8c6aff,#51c9ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:40px;padding:0 18px;border-radius:999px;border:1px solid transparent;background:linear-gradient(110deg,#9a45ff,#663be4);color:#fff;font-size:11px;font-weight:850;box-shadow:0 9px 24px rgba(123,64,239,.22);transition:transform .2s,box-shadow .2s,filter .2s;cursor:pointer}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(123,64,239,.34);filter:brightness(1.08)}
+    .btn-outline{background:rgba(8,14,29,.35);border-color:rgba(220,227,247,.5);box-shadow:none;color:#f6f7ff}
+    .btn-white{background:#fff;color:#36146e;box-shadow:none}
+    .arrow{font-size:16px;line-height:1}
+    .icon{width:19px;height:19px;display:inline-block;flex:0 0 auto}
+    .icon svg{width:100%;height:100%;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+    /* Header */
+    .site-header{height:46px;position:sticky;top:0;z-index:100;background:rgba(6,12,26,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:8px;min-width:max-content}
+    .brand-mark{font-size:27px;font-weight:900;letter-spacing:-.12em;line-height:1;color:#c77bff}
+    .brand-title{font-size:15px;font-weight:900;line-height:1.05;letter-spacing:-.04em}
+    .brand-sub{display:block;color:#c4cde0;font-size:8px;font-weight:650;line-height:1.2;margin-top:2px}
+    .nav-links{display:flex;align-items:center;gap:27px;color:#edf0fa;font-size:10px;font-weight:650}
+    .nav-links a{transition:color .2s}
+    .nav-links a:hover{color:#c78aff}
+    .nav-cta{min-height:30px;font-size:9px;padding:0 15px}
+    .menu-toggle{display:none;width:36px;height:34px;border:1px solid var(--line);border-radius:9px;color:#fff;background:#111b31;font-size:20px;cursor:pointer}
+
+    /* Hero */
+    .hero{overflow:hidden;position:relative;background:radial-gradient(ellipse at 81% 42%,rgba(108,64,234,.24),transparent 36%),radial-gradient(ellipse at 5% 98%,rgba(37,111,185,.18),transparent 29%),linear-gradient(112deg,#07101f 0%,#09152a 55%,#17113a 100%);border-bottom:1px solid var(--line)}
+    .hero:before{content:"";position:absolute;width:500px;height:270px;right:-150px;top:70px;background:linear-gradient(140deg,transparent 36%,rgba(111,69,225,.12) 37%,rgba(111,69,225,.02) 68%,transparent 69%);transform:rotate(-12deg);pointer-events:none}
+    .hero-grid{position:relative;min-height:286px;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:18px;padding:28px 0 20px}
+    .hero-copy{position:relative;z-index:2}
+    .hero-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(18,49,77,.68);border:1px solid rgba(96,157,204,.18);border-radius:999px;padding:6px 13px;color:#e5f3ff;font-size:9px;font-weight:750;white-space:nowrap}
+    .hero h1{font-size:clamp(30px,4.1vw,48px);line-height:1.02;letter-spacing:-.055em;margin:13px 0 8px;max-width:520px;font-weight:900}
+    .hero-copy>p{max-width:480px;color:#d1d8e7;font-size:11px;line-height:1.55;margin:0 0 13px}
+    .hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .hero-actions .btn{min-height:34px;padding:0 16px;font-size:10px}
+    .hero-stats{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}
+    .stat{display:flex;align-items:center;gap:7px;min-width:88px}
+    .stat-icon{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;color:#c18cff;background:rgba(137,82,255,.15);border:1px solid rgba(169,125,255,.22)}
+    .stat-icon.blue{color:#67aaff;background:rgba(60,132,255,.15);border-color:rgba(95,157,255,.22)}
+    .stat strong{display:block;font-size:13px;line-height:1.1}
+    .stat small{display:block;color:#aab6ca;font-size:7px;margin-top:2px}
+    .hero-art{height:250px;position:relative;display:flex;align-items:center;justify-content:center;min-width:0}
+    .hero-art:before{content:"";position:absolute;width:330px;height:210px;right:8%;top:16px;background:rgba(114,71,255,.22);filter:blur(50px);border-radius:50%}
+    .hero-art img{position:relative;width:110%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 19px 28px rgba(0,0,0,.42));}
+
+    /* Platform ribbon */
+    .platform-ribbon{background:linear-gradient(90deg,#0c172c,#0c1a2d);border-bottom:1px solid var(--line)}
+    .platform-inner{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:17px;flex-wrap:wrap}
+    .platform-label{display:flex;align-items:center;gap:8px;font-size:10px;line-height:1.15;font-weight:850;color:#eff2ff;min-width:105px}
+    .platform-label:before{content:"";height:26px;width:3px;background:linear-gradient(#bd78ff,#6846ff);border-radius:9px}
+    .platform-logo{display:flex;align-items:center;gap:8px;min-width:128px;color:#f1f4fc;font-size:12px;font-weight:850;line-height:1.1;white-space:nowrap}
+    .platform-logo small{display:block;color:#a8b5cb;font-size:8px;font-weight:550;margin-top:3px}
+    .logo-symbol{width:32px;height:32px;display:grid;place-items:center;flex:0 0 32px;font-weight:950;font-size:21px}
+    .shopify-symbol{color:#9ddd43;text-shadow:0 1px 0 #416d14}
+    .neto-symbol{color:#00b7e8;font-size:21px;letter-spacing:-.08em}
+    .wp-symbol{height:30px;width:30px;border:3px solid #4aa9ff;border-radius:50%;color:#65baff;font-family:Georgia,serif;font-size:21px}
+    .big-symbol{color:#fff;font-size:23px;letter-spacing:-.13em;transform:skew(-10deg)}
+
+    /* Services */
+    .services-section{background:radial-gradient(ellipse at 48% 5%,rgba(73,77,156,.1),transparent 40%),#080f20;padding:27px 0 20px}
+    .services-section .section-heading{margin-bottom:17px}
+    .service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .service-card{min-height:84px;display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:13px;background:linear-gradient(135deg,#111d34,#141f37);border:1px solid rgba(175,190,225,.11);transition:transform .2s,border-color .2s,background .2s}
+    .service-card:hover{transform:translateY(-3px);border-color:rgba(178,125,255,.48);background:linear-gradient(135deg,#172441,#17213b)}
+    .service-icon{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;color:#bd82ff;background:linear-gradient(135deg,rgba(152,89,255,.2),rgba(51,104,229,.14));font-size:20px;font-weight:900}
+    .service-icon.blue{color:#50aaff}
+    .service-icon.green{color:#92d94e}
+    .service-icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .service-card h3{margin:1px 0 4px;font-size:10px;line-height:1.2;letter-spacing:-.01em;font-weight:850}
+    .service-card p{margin:0;color:#bec8da;font-size:8px;line-height:1.42}
+    .service-card a{display:inline-flex;margin-top:5px;color:#ce9cff;font-weight:800;font-size:8px}
+
+    /* Process */
+    .process-section{padding:0 0 11px;background:#080f20}
+    .process-panel{border:1px solid rgba(178,192,229,.12);border-radius:19px;background:linear-gradient(110deg,#101b32,#111d37 60%,#101a31);padding:11px 18px 14px;box-shadow:0 13px 32px rgba(0,0,0,.13)}
+    .process-heading{text-align:center;margin:0 0 9px}
+    .process-heading .section-kicker{font-size:8px;padding:3px 11px}
+    .process-heading h2{font-size:15px;letter-spacing:-.035em;margin:4px 0 0;line-height:1.2}
+    .process-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;align-items:start}
+    .process-step{text-align:center;position:relative;padding:0 5px}
+    .process-step:not(:last-child):after{content:"→";position:absolute;right:-12px;top:15px;color:#f0f2ff;font-size:21px;font-weight:300}
+    .process-icon{width:39px;height:39px;display:grid;place-items:center;margin:0 auto 5px;border-radius:50%;background:linear-gradient(135deg,#9638f0,#6638cf);color:#fff;box-shadow:0 7px 18px rgba(130,56,228,.22)}
+    .process-icon svg{width:19px;height:19px;stroke:white;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+    .process-step h3{font-size:9px;line-height:1.2;margin:0 0 4px;font-weight:850}
+    .process-step p{font-size:8px;line-height:1.35;color:#b8c3d8;margin:0 auto;max-width:145px}
+
+    /* Work */
+    .work-section{padding:10px 0 20px;background:#080f20}
+    .work-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:9px;gap:14px}
+    .work-head .section-heading{text-align:center;margin:0 auto;flex:1}
+    .work-head h2{font-size:17px;margin:5px 0 2px;letter-spacing:-.04em}
+    .work-head p{font-size:8px;color:#aab6cb;margin:0}
+    .work-controls{display:flex;gap:7px;align-items:center}
+    .round-btn{width:28px;height:28px;border-radius:50%;border:1px solid rgba(191,204,232,.23);background:linear-gradient(135deg,#19243b,#121d32);color:#fff;font-size:17px;display:grid;place-items:center;cursor:pointer;transition:.2s}
+    .round-btn:hover{background:#713cdf;border-color:#a66bff}
+    .project-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .project-card{overflow:hidden;border-radius:12px;background:#f3f6fb;color:#101827;border:1px solid rgba(232,238,249,.8);box-shadow:0 8px 18px rgba(0,0,0,.17);transition:transform .2s,box-shadow .2s}
+    .project-card:hover{transform:translateY(-4px);box-shadow:0 14px 26px rgba(0,0,0,.26)}
+    .project-card img{width:100%;height:83px;object-fit:cover;object-position:center;border-bottom:1px solid #d5dbe7}
+    .project-info{padding:7px 9px 8px}
+    .project-info h3{font-size:9px;margin:0 0 6px;font-weight:900;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .project-tags{display:flex;gap:5px;flex-wrap:wrap}
+    .project-tags span{padding:3px 7px;border-radius:999px;background:#e5eaf4;color:#24334d;font-size:7px;font-weight:800;white-space:nowrap}
+    .project-tags span.green{background:#ddf5e8;color:#13683f}
+    .project-dots{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:8px}
+    .project-dots button{width:5px;height:5px;border:0;border-radius:50%;padding:0;background:#58627a;cursor:pointer}
+    .project-dots button.active{width:18px;border-radius:8px;background:linear-gradient(90deg,#b05cff,#6848ef)}
+
+    /* Why / tools */
+    .why-section{padding:7px 0 17px;background:#080f20}
+    .why-grid{display:grid;grid-template-columns:1.18fr 1.1fr 1.28fr;gap:18px;align-items:stretch}
+    .why-copy{padding:1px 7px 0 5px}
+    .micro-label{display:inline-flex;align-items:center;border-radius:999px;background:rgba(130,77,220,.18);color:#d4bbff;font-size:7px;letter-spacing:.07em;font-weight:900;padding:4px 8px;text-transform:uppercase}
+    .why-copy h2{font-size:17px;letter-spacing:-.045em;line-height:1.05;margin:8px 0 8px;max-width:250px}
+    .why-list{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+    .why-list li{display:flex;align-items:flex-start;gap:6px;color:#d6deec;font-size:8px;line-height:1.35}
+    .why-list li:before{content:"✓";width:13px;height:13px;flex:0 0 13px;border-radius:50%;display:grid;place-items:center;background:#873de8;color:#fff;font-weight:950;font-size:8px}
+    .proof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:0 15px}
+    .proof-item{min-height:58px;display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:12px;background:linear-gradient(135deg,#121e36,#15213c);border:1px solid rgba(183,196,227,.09)}
+    .proof-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:9px;color:#bc83ff;background:rgba(146,85,255,.14)}
+    .proof-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .proof-item strong{display:block;font-size:15px;line-height:1.05}
+    .proof-item small{display:block;color:#aebbd1;font-size:8px;margin-top:4px}
+    .tools-wrap{padding-left:0}
+    .tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+    .tool{min-height:57px;border-radius:12px;background:linear-gradient(135deg,#121e36,#15213c);border:1px solid rgba(181,195,227,.09);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#dbe4f3;font-size:8px;font-weight:700}
+    .tool-mark{height:25px;width:25px;display:grid;place-items:center;font-size:21px;font-weight:950}
+    .tool-mark.figma{color:#ff7b65}.tool-mark.vscode{color:#53b8f0}.tool-mark.github{color:#f3f5fc}.tool-mark.html{color:#ff754c}.tool-mark.css{color:#58a8ff}.tool-mark.js{color:#f5d34b}
+
+    /* Testimonial placeholder */
+    .feedback-section{background:#080f20;padding:0 0 13px}
+    .feedback-box{min-height:68px;display:grid;grid-template-columns:38px 1fr 1px 38px 150px;align-items:center;gap:12px;border:1px solid rgba(185,198,229,.17);border-radius:17px;padding:11px 17px;background:linear-gradient(110deg,#121b31,#17213a 58%,#121a30);box-shadow:0 9px 22px rgba(0,0,0,.15)}
+    .quote-mark{font-size:48px;color:#b97cff;font-family:Georgia,serif;line-height:.7;font-weight:900}
+    .feedback-copy{font-size:9px;line-height:1.5;color:#d5deed}
+    .feedback-copy b{display:block;color:#e8d7ff;font-size:8px;margin-bottom:3px;text-transform:uppercase;letter-spacing:.07em}
+    .feedback-divider{height:42px;background:var(--line)}
+    .avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#8794b0,#303d58);color:#eaf0ff;font-size:17px}
+    .feedback-source strong{display:block;font-size:9px}.feedback-source small{display:block;color:#9eabc2;font-size:8px;margin-top:3px}
+
+    /* CTA and footer */
+    .cta-section{padding:0 0 17px;background:#080f20}
+    .cta{min-height:67px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 25px;border-radius:17px;background:linear-gradient(105deg,#6932ca 0%,#7d35df 50%,#4027a0 100%);box-shadow:0 12px 30px rgba(88,47,196,.24);position:relative;overflow:hidden}
+    .cta:after{content:"";position:absolute;right:5%;top:-70px;width:190px;height:190px;border-radius:50%;border:1px solid rgba(255,255,255,.13);box-shadow:0 0 0 22px rgba(255,255,255,.03),0 0 0 44px rgba(255,255,255,.025)}
+    .cta-left{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
+    .cta-icon{width:37px;height:37px;color:white;display:grid;place-items:center;font-size:29px}
+    .cta h2{margin:0 0 3px;font-size:17px;letter-spacing:-.04em;line-height:1.15}
+    .cta p{margin:0;color:#eadfff;font-size:9px}
+    .cta .btn{position:relative;z-index:2;min-height:33px;font-size:9px;padding-inline:16px}
+    .site-footer{background:#080e1d;border-top:1px solid rgba(177,191,228,.08);padding:17px 0 11px}
+    .footer-grid{display:grid;grid-template-columns:1.25fr .8fr 1.5fr 1.1fr;gap:23px;padding-bottom:13px}
+    .footer-brand .brand{margin-bottom:8px}
+    .footer-brand p{max-width:200px;font-size:8px;line-height:1.5;color:#99a6bf;margin:0}
+    .footer-col h3{font-size:9px;margin:2px 0 8px;color:#f3f5fb}
+    .footer-links{display:grid;grid-template-columns:1fr 1fr;gap:5px 15px}
+    .footer-links a,.footer-contact a{font-size:8px;color:#aab6cb;transition:color .2s}
+    .footer-links a:hover,.footer-contact a:hover{color:#cf9dff}
+    .footer-contact{display:grid;gap:7px}
+    .footer-contact a{display:flex;align-items:center;gap:7px;overflow-wrap:anywhere}
+    .footer-contact .mini-icon{color:#c18cff;font-size:12px;width:15px;text-align:center}
+    .footer-social{display:flex;gap:7px;margin-top:9px}
+    .footer-social a{width:23px;height:23px;display:grid;place-items:center;border:1px solid rgba(188,202,235,.18);background:#111c33;border-radius:7px;color:#e8edfa;font-size:10px;font-weight:900}
+    .footer-bottom{border-top:1px solid var(--line);padding-top:9px;display:flex;align-items:center;justify-content:space-between;gap:15px;color:#7f8da8;font-size:8px}
+    .footer-bottom span:last-child{color:#aab6cc}
+
+    @media (min-width:1350px){.hero-grid{min-height:330px}.hero-art{height:290px}.hero h1{font-size:52px}.service-card{min-height:94px}.project-card img{height:100px}}
+    @media (max-width:900px){
+      .container{width:min(100% - 40px,var(--max))}.nav-links{gap:15px}.hero-grid{gap:0}.hero h1{font-size:36px}.hero-art{height:220px}.platform-inner{justify-content:center}.platform-label{min-width:auto}.platform-logo{min-width:130px}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service-card{min-height:86px}.why-grid{grid-template-columns:1fr 1fr}.why-copy{grid-column:1 / -1}.why-copy h2{max-width:none}.proof-grid{border-left:0;padding-left:0}.tools-wrap{grid-column:1 / -1}.tools-grid{grid-template-columns:repeat(6,1fr)}.footer-grid{grid-template-columns:1fr 1fr 1.2fr}.footer-brand{grid-column:1 / -1}.footer-brand p{max-width:400px}}
+    @media (max-width:650px){
+      html{scroll-padding-top:66px}.container{width:calc(100% - 30px)}.site-header{height:58px}.nav{gap:10px}.brand-mark{font-size:24px}.brand-title{font-size:14px}.nav-cta{display:none}.menu-toggle{display:grid;place-items:center}.nav-links{display:none;position:absolute;top:57px;left:0;right:0;padding:16px 20px 20px;background:#0a1224;border-bottom:1px solid var(--line);box-shadow:0 20px 30px rgba(0,0,0,.3);align-items:stretch;gap:0;flex-direction:column}.nav-links.open{display:flex}.nav-links a{padding:11px 2px;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px}.hero-grid{grid-template-columns:1fr;gap:3px;padding:31px 0 20px}.hero h1{font-size:36px;max-width:520px}.hero-copy>p{font-size:12px;max-width:520px}.hero-art{height:auto;min-height:180px;margin-top:4px}.hero-art img{width:100%;max-height:235px}.hero-stats{gap:11px 15px;margin-top:16px}.stat{min-width:calc(50% - 10px)}.platform-inner{justify-content:flex-start;padding:14px 0;gap:12px}.platform-label{width:100%;margin-bottom:1px}.platform-logo{min-width:calc(50% - 8px);font-size:11px}.logo-symbol{width:28px;height:28px;flex-basis:28px}.services-section{padding:27px 0 20px}.section-heading h2{font-size:23px}.section-heading p{font-size:10px}.service-grid{grid-template-columns:1fr;gap:9px}.service-card{min-height:75px;padding:12px}.service-card h3{font-size:12px}.service-card p{font-size:10px}.service-icon{width:38px;height:38px;flex-basis:38px}.process-panel{padding:13px 11px}.process-heading h2{font-size:15px}.process-grid{grid-template-columns:1fr;gap:13px}.process-step{display:grid;grid-template-columns:40px 1fr;text-align:left;gap:0 11px;padding:0 5px}.process-step .process-icon{grid-row:1 / span 2;margin:0;width:35px;height:35px}.process-step h3{font-size:11px;margin:2px 0 3px}.process-step p{grid-column:2;max-width:none;font-size:9px;margin:0}.process-step:not(:last-child):after{content:"↓";right:auto;left:15px;top:36px;font-size:14px;color:#ae8aff}.work-section{padding:20px 0}.work-head{align-items:center}.work-head h2{font-size:20px}.work-controls{display:none}.project-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 1px 8px;gap:11px}.project-card{min-width:78%;scroll-snap-align:start}.project-card img{height:125px}.project-info h3{font-size:11px}.project-tags span{font-size:8px}.project-dots{display:none}.why-grid{grid-template-columns:1fr;gap:14px}.why-copy{grid-column:auto}.why-copy h2{font-size:21px;max-width:350px}.why-list li{font-size:10px}.proof-grid{border:0;padding:0;grid-template-columns:repeat(2,1fr)}.proof-item{min-height:64px}.proof-item strong{font-size:16px}.proof-item small{font-size:9px}.tools-wrap{grid-column:auto}.tools-grid{grid-template-columns:repeat(3,1fr)}.tool{min-height:64px;font-size:9px}.feedback-box{grid-template-columns:28px 1fr;gap:8px;padding:13px}.quote-mark{font-size:40px}.feedback-copy{font-size:10px}.feedback-divider,.avatar,.feedback-source{display:none}.cta{align-items:flex-start;flex-direction:column;padding:19px}.cta h2{font-size:19px}.cta p{font-size:10px;line-height:1.5}.cta .btn{align-self:flex-start}.footer-grid{grid-template-columns:1fr 1fr;gap:18px}.footer-brand{grid-column:1 / -1}.footer-col h3{font-size:10px}.footer-links a,.footer-contact a{font-size:9px}.footer-bottom{align-items:flex-start;flex-direction:column;font-size:8px}}
+    @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Sahil Dev home">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span><span class="brand-title">Sahil Dev</span><span class="brand-sub">Ecommerce &amp; Web Solutions</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#services">Services</a><a href="#process">Process</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="btn nav-cta" href="mailto:pnkajkumar545@gmail.com?subject=Free%20Ecommerce%20Consultation">Get a Free Consultation <span class="arrow">→</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-pill">Shopify • Neto/Maropost • WordPress • BigCommerce</div>
+          <h1>End-to-End Ecommerce Development <span class="gradient-text">&amp; Design</span> Solutions</h1>
+          <p>I design, develop and optimise online stores across multiple platforms, build custom features, integrations and business solutions — with a focus on design, speed and real business growth.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#contact">Get a Free Consultation <span class="arrow">→</span></a>
+            <a class="btn btn-outline" href="#work"><span aria-hidden="true">▷</span> View My Work</a>
+          </div>
+          <div class="hero-stats" aria-label="Experience highlights">
+            <div class="stat"><span class="stat-icon"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18M8 13h3v3H8z"/></svg></span><span><strong>6+ Years</strong><small>Experience</small></span></div>
+            <div class="stat"><span class="stat-icon blue"><svg class="icon" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></svg></span><span><strong>Multi-Platform</strong><small>Ecommerce Expertise</small></span></div>
+            <div class="stat"><span class="stat-icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span><strong>Figma First</strong><small>Design Approval</small></span></div>
+            <div class="stat"><span class="stat-icon blue"><svg class="icon" viewBox="0 0 24 24"><path d="M4 14a8 8 0 1 1 16 0v4a2 2 0 0 1-2 2h-2v-6h4M4 14v6h4v-6H4Z"/><path d="M12 22h3"/></svg></span><span><strong>Ongoing</strong><small>Support &amp; Updates</small></span></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Responsive ecommerce storefront preview">
+          <img src="assets/hero-devices.webp" alt="Laptop and mobile phone showing a responsive ecommerce storefront concept" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="platform-ribbon" aria-label="Platforms">
+      <div class="container platform-inner">
+        <div class="platform-label">Platforms<br> I Work With</div>
+        <div class="platform-logo"><span class="logo-symbol shopify-symbol">♟</span><span>Shopify<small>Store Design &amp; Development</small></span></div>
+        <div class="platform-logo"><span class="logo-symbol neto-symbol">neto</span><span>Neto / Maropost<small>Development &amp; Customisation</small></span></div>
+        <div class="platform-logo"><span class="logo-symbol wp-symbol">W</span><span>WordPress<small>Websites &amp; WooCommerce</small></span></div>
+        <div class="platform-logo"><span class="logo-symbol big-symbol">◢BIG</span><span>BigCommerce<small>Store Setup &amp; Customisation</small></span></div>
+      </div>
+    </section>
+
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section-heading"><span class="section-kicker">Our Services</span><h2>Complete Ecommerce &amp; Web Development Services</h2><p>From design to deployment, I provide everything you need to build, customise and grow your online business.</p></div>
+        <div class="service-grid">
+          <article class="service-card"><div class="service-icon green">S</div><div><h3>Shopify Development</h3><p>Complete store setup, theme customisation, custom sections, app integrations and performance optimisation.</p><a href="#contact">Learn More →</a></div></article>
+          <article class="service-card"><div class="service-icon blue">n</div><div><h3>Neto / Maropost Development</h3><p>Store customisation, custom development, pickslip designs, integrations and workflow customisation.</p><a href="#contact">Learn More →</a></div></article>
+          <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div><div><h3>WordPress Development</h3><p>Business websites, custom themes, WooCommerce stores and plugin integrations.</p><a href="#contact">Learn More →</a></div></article>
+          <article class="service-card"><div class="service-icon">◢</div><div><h3>BigCommerce Development</h3><p>Complete store design, theme customisation, feature development and third-party integrations.</p><a href="#contact">Learn More →</a></div></article>
+          <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24"><path d="M8 3a4 4 0 0 0 0 8h4V3H8ZM16 3a4 4 0 0 1 0 8h-4V3h4ZM8 13a4 4 0 1 0 4 4v-4H8ZM16 13h-4v4a4 4 0 1 0 4-4Z"/></svg></div><div><h3>Figma Design (UI/UX)</h3><p>Modern UI/UX designs, store layouts, wireframes and complete website mockups before development.</p><a href="#contact">Learn More →</a></div></article>
+          <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24"><path d="m8 5-7 7 7 7M16 5l7 7-7 7M14 3l-4 18"/></svg></div><div><h3>Custom CSS &amp; JS</h3><p>Custom styling, advanced UI interactions, feature enhancements and custom JavaScript functionality.</p><a href="#contact">Learn More →</a></div></article>
+          <article class="service-card"><div class="service-icon blue"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/></svg></div><div><h3>Pickslip &amp; Order Templates</h3><p>Professional Neto/Maropost pickslip designs and DecoNetwork order, invoice and packing templates.</p><a href="#contact">Learn More →</a></div></article>
+          <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></svg></div><div><h3>Custom Solutions</h3><p>Integrations, automation, performance fixes, bug solving and custom business workflows.</p><a href="#contact">Learn More →</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process-section" id="process">
+      <div class="container process-panel">
+        <div class="process-heading"><span class="section-kicker">Our Process</span><h2>From Design to Live — A Clear &amp; Simple Process</h2></div>
+        <div class="process-grid">
+          <div class="process-step"><div class="process-icon"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 10h5M10.5 7.5v5"/></svg></div><h3>1. Discovery</h3><p>Understand your goals, requirements and business needs.</p></div>
+          <div class="process-step"><div class="process-icon"><svg viewBox="0 0 24 24"><path d="m4 20 4.5-1 10.9-10.9a2.1 2.1 0 0 0-3-3L5.5 16 4 20Z"/><path d="m14.5 6.5 3 3"/></svg></div><h3>2. Figma Design</h3><p>Create a high-quality design in Figma for your review.</p></div>
+          <div class="process-step"><div class="process-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></div><h3>3. Review &amp; Approval</h3><p>Share the design, collect feedback and make requested changes before development.</p></div>
+          <div class="process-step"><div class="process-icon"><svg viewBox="0 0 24 24"><path d="m8 5-7 7 7 7M16 5l7 7-7 7M14 3l-4 18"/></svg></div><h3>4. Development</h3><p>Build and implement the approved design with clean, responsive code.</p></div>
+          <div class="process-step"><div class="process-icon"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L20 6"/><path d="M12 22a10 10 0 1 0-10-10"/></svg></div><h3>5. Final Launch</h3><p>Test, deploy and provide support to keep everything running smoothly.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="work-section" id="work">
+      <div class="container">
+        <div class="work-head">
+          <div class="section-heading"><span class="section-kicker">Recent Work</span><h2>Selected Projects</h2><p>A few visual concepts showing the types of ecommerce experiences I can create.</p></div>
+          <div class="work-controls"><button class="round-btn" id="projectPrev" type="button" aria-label="Previous project">‹</button><button class="round-btn" id="projectNext" type="button" aria-label="Next project">›</button></div>
+        </div>
+        <div class="project-grid" id="projectGrid">
+          <article class="project-card"><img src="assets/project-dkm.webp" alt="Fishing and outdoor ecommerce storefront concept" loading="lazy"><div class="project-info"><h3>DKM Fishing — Redesign Concept</h3><div class="project-tags"><span>Neto / Maropost</span><span>Store Redesign</span></div></div></article>
+          <article class="project-card"><img src="assets/project-kitchen.webp" alt="Cake decorating ecommerce storefront concept" loading="lazy"><div class="project-info"><h3>Kitchen Domain — Redesign Concept</h3><div class="project-tags"><span>Neto / Maropost</span><span>UI / UX</span></div></div></article>
+          <article class="project-card"><img src="assets/project-outdoor.webp" alt="Outdoor and camping ecommerce storefront concept" loading="lazy"><div class="project-info"><h3>Outdoor Store — UI Concept</h3><div class="project-tags"><span class="green">Shopify</span><span>Custom Theme</span></div></div></article>
+          <article class="project-card"><img src="assets/project-marine.webp" alt="Marine parts and accessories storefront concept" loading="lazy"><div class="project-info"><h3>Whitsunday Marine — UI Concept</h3><div class="project-tags"><span>Neto</span><span>Product Experience</span></div></div></article>
+        </div>
+        <div class="project-dots" id="projectDots" aria-label="Project carousel position"><button class="active" aria-label="Project group 1"></button><button aria-label="Project group 2"></button><button aria-label="Project group 3"></button><button aria-label="Project group 4"></button></div>
+        <p class="portfolio-disclaimer" style="text-align:center;color:#77859f;font-size:8px;margin:7px 0 0">These thumbnails are illustrative design concepts, not claims of completed client redesigns.</p>
+      </div>
+    </section>
+
+    <section class="why-section" id="about">
+      <div class="container why-grid">
+        <div class="why-copy"><span class="micro-label">Why Work With Me</span><h2>A Reliable Development Partner for Your Business</h2><ul class="why-list"><li>6+ years of real ecommerce development experience</li><li>End-to-end service from design to implementation</li><li>Figma-first design with approval before development</li><li>Clean, scalable and user-friendly solutions</li><li>Timely delivery and clear communication</li><li>Ongoing support and maintenance</li></ul></div>
+        <div class="proof-grid">
+          <div class="proof-item"><span class="proof-icon"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v9a5 5 0 0 1-10 0V4Z"/><path d="M7 7H4v3a4 4 0 0 0 4 4M17 7h3v3a4 4 0 0 1-4 4"/></svg></span><span><strong>6+</strong><small>Years Experience</small></span></div>
+          <div class="proof-item"><span class="proof-icon"><svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></svg></span><span><strong>Figma</strong><small>Design First</small></span></div>
+          <div class="proof-item"><span class="proof-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 7 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8M18 15a6 6 0 0 1 4 5"/></svg></span><span><strong>Multi</strong><small>Platform Expertise</small></span></div>
+          <div class="proof-item"><span class="proof-icon"><svg viewBox="0 0 24 24"><path d="M4 14a8 8 0 1 1 16 0v4a2 2 0 0 1-2 2h-2v-6h4M4 14v6h4v-6H4Z"/><path d="M12 22h3"/></svg></span><span><strong>Ongoing</strong><small>Support &amp; Maintenance</small></span></div>
+        </div>
+        <div class="tools-wrap"><span class="micro-label">Tools &amp; Technologies</span><div class="tools-grid">
+          <div class="tool"><span class="tool-mark figma">●</span>Figma</div><div class="tool"><span class="tool-mark vscode">⌘</span>VS Code</div><div class="tool"><span class="tool-mark github">◉</span>GitHub</div><div class="tool"><span class="tool-mark html">5</span>HTML</div><div class="tool"><span class="tool-mark css">3</span>CSS</div><div class="tool"><span class="tool-mark js">JS</span>JavaScript</div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="feedback-section" aria-label="Client feedback area">
+      <div class="container"><div class="feedback-box"><div class="quote-mark">“</div><div class="feedback-copy"><b>Client Feedback</b>This space is reserved for genuine client feedback. After a project is completed, an approved client review can be featured here.</div><div class="feedback-divider"></div><div class="avatar" aria-hidden="true">☺</div><div class="feedback-source"><strong>Client Review</strong><small>Shared with permission</small></div></div></div>
+    </section>
+
+    <section class="cta-section" id="contact">
+      <div class="container"><div class="cta"><div class="cta-left"><div class="cta-icon" aria-hidden="true">➤</div><div><h2>Let’s Work Together</h2><p>Have a project in mind? Get in touch and let’s build something great for your business.</p></div></div><a class="btn btn-white" href="mailto:pnkajkumar545@gmail.com?subject=Ecommerce%20Project%20Enquiry">Get a Quote Now <span class="arrow">→</span></a></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark">&lt;/&gt;</span><span><span class="brand-title">Sahil Dev</span><span class="brand-sub">Ecommerce &amp; Web Solutions</span></span></a><p>Ecommerce design, development and custom solutions for Shopify, Neto/Maropost, BigCommerce, WordPress and more.</p></div>
+        <div class="footer-col"><h3>Quick Links</h3><div class="footer-links" style="grid-template-columns:1fr"><a href="#home">Home</a><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></div></div>
+        <div class="footer-col"><h3>Services</h3><div class="footer-links"><a href="#services">Shopify Development</a><a href="#services">Figma Design</a><a href="#services">Neto / Maropost</a><a href="#services">Pickslip Designs</a><a href="#services">WordPress Development</a><a href="#services">DecoNetwork Templates</a><a href="#services">BigCommerce Development</a><a href="#services">Custom CSS &amp; JS</a><a href="#services">Landing Pages</a></div></div>
+        <div class="footer-col footer-contact"><h3>Get in Touch</h3><a href="mailto:pnkajkumar545@gmail.com"><span class="mini-icon">✉</span>pnkajkumar545@gmail.com</a><a href="tel:+917009578036"><span class="mini-icon">☎</span>+91 70095 78036</a><div class="footer-social"><a href="mailto:pnkajkumar545@gmail.com" aria-label="Email">✉</a><a href="https://wa.me/917009578036" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a></div></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Sahil Dev. All rights reserved.</span><span>Shopify &nbsp; | &nbsp; Neto / Maropost &nbsp; | &nbsp; BigCommerce &nbsp; | &nbsp; WordPress &nbsp; | &nbsp; Figma</span></div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation
+    const menuToggle=document.getElementById('menuToggle');
+    const navLinks=document.getElementById('navLinks');
+    menuToggle.addEventListener('click',()=>{
+      const isOpen=navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded',String(isOpen));
+      menuToggle.setAttribute('aria-label',isOpen?'Close menu':'Open menu');
+      menuToggle.textContent=isOpen?'×':'☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+      navLinks.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';
+    }));
+
+    // Project carousel: rotate cards and keep the visual dots in sync.
+    const projectGrid=document.getElementById('projectGrid');
+    const dots=[...document.querySelectorAll('#projectDots button')];
+    let projectIndex=0;
+    function rotateProjects(direction){
+      if(window.matchMedia('(max-width: 650px)').matches){
+        const cards=[...projectGrid.children];
+        projectIndex=(projectIndex+direction+cards.length)%cards.length;
+        cards[projectIndex].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});
+      } else {
+        const cards=[...projectGrid.children];
+        if(direction>0) projectGrid.append(cards[0]); else projectGrid.prepend(cards[cards.length-1]);
+        projectIndex=(projectIndex+direction+cards.length)%cards.length;
+      }
+      dots.forEach((dot,i)=>dot.classList.toggle('active',i===projectIndex));
+    }
+    document.getElementById('projectNext').addEventListener('click',()=>rotateProjects(1));
+    document.getElementById('projectPrev').addEventListener('click',()=>rotateProjects(-1));
+    dots.forEach((dot,i)=>dot.addEventListener('click',()=>{
+      const direction=i-projectIndex;
+      const count=Math.abs(direction);
+      for(let n=0;n<count;n++) rotateProjects(direction>0?1:-1);
+    }));
+  </script>
+</body>
+</html>
