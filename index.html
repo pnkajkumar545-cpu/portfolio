@@ -1,372 +1,1988 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070d1b">
-  <meta name="description" content="Sahil Dev — Ecommerce design and development across Shopify, Neto/Maropost, WordPress, BigCommerce and DecoNetwork. Figma-first design, approval, development and launch.">
-  <meta property="og:title" content="Sahil Dev | Ecommerce Development & Design">
-  <meta property="og:description" content="Ecommerce design, development, pick slip and order template design, and custom CSS/JS solutions.">
-  <meta property="og:type" content="website">
-  <title>Sahil Dev | Ecommerce Development & Design</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <style>
-    :root{
-      --bg:#070d1b;--bg2:#0a1224;--bg3:#101a31;--panel:#111b31;--panel2:#17223d;
-      --ink:#f7f8ff;--muted:#aeb9cf;--muted2:#8592ad;--line:rgba(181,194,228,.17);
-      --purple:#9048ff;--purple2:#bd79ff;--blue:#438cff;--cyan:#54d5e7;--green:#72e2ba;
-      --white:#fff;--shadow:0 18px 45px rgba(0,0,0,.28);--radius:18px;
-      --max:1180px;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:78px}
-    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
-    a{color:inherit;text-decoration:none}
-    button{font:inherit}
-    img{display:block;max-width:100%}
-    .container{width:min(var(--max),calc(100% - 64px));margin-inline:auto}
-    .section{position:relative;padding:42px 0}
-    .section-kicker{display:inline-flex;align-items:center;justify-content:center;padding:4px 12px;border-radius:999px;background:linear-gradient(100deg,rgba(143,71,255,.3),rgba(86,77,214,.28));border:1px solid rgba(185,139,255,.15);color:#d9c6ff;font-size:9px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
-    .section-heading{text-align:center;margin:0 auto 24px;max-width:850px}
-    .section-heading h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.045em;line-height:1.14;margin:9px 0 5px;font-weight:850}
-    .section-heading p{font-size:11px;color:var(--muted);margin:0}
-    .gradient-text{background:linear-gradient(90deg,#b87cff,#8c6aff,#51c9ee);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:40px;padding:0 18px;border-radius:999px;border:1px solid transparent;background:linear-gradient(110deg,#9a45ff,#663be4);color:#fff;font-size:11px;font-weight:850;box-shadow:0 9px 24px rgba(123,64,239,.22);transition:transform .2s,box-shadow .2s,filter .2s;cursor:pointer}
-    .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(123,64,239,.34);filter:brightness(1.08)}
-    .btn-outline{background:rgba(8,14,29,.35);border-color:rgba(220,227,247,.5);box-shadow:none;color:#f6f7ff}
-    .btn-white{background:#fff;color:#36146e;box-shadow:none}
-    .arrow{font-size:16px;line-height:1}
-    .icon{width:19px;height:19px;display:inline-block;flex:0 0 auto}
-    .icon svg{width:100%;height:100%;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-
-    /* Header */
-    .site-header{height:46px;position:sticky;top:0;z-index:100;background:rgba(6,12,26,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-    .nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:18px}
-    .brand{display:flex;align-items:center;gap:8px;min-width:max-content}
-    .brand-mark{font-size:27px;font-weight:900;letter-spacing:-.12em;line-height:1;color:#c77bff}
-    .brand-title{font-size:15px;font-weight:900;line-height:1.05;letter-spacing:-.04em}
-    .brand-sub{display:block;color:#c4cde0;font-size:8px;font-weight:650;line-height:1.2;margin-top:2px}
-    .nav-links{display:flex;align-items:center;gap:27px;color:#edf0fa;font-size:10px;font-weight:650}
-    .nav-links a{transition:color .2s}
-    .nav-links a:hover{color:#c78aff}
-    .nav-cta{min-height:30px;font-size:9px;padding:0 15px}
-    .menu-toggle{display:none;width:36px;height:34px;border:1px solid var(--line);border-radius:9px;color:#fff;background:#111b31;font-size:20px;cursor:pointer}
-
-    /* Hero */
-    .hero{overflow:hidden;position:relative;background:radial-gradient(ellipse at 81% 42%,rgba(108,64,234,.24),transparent 36%),radial-gradient(ellipse at 5% 98%,rgba(37,111,185,.18),transparent 29%),linear-gradient(112deg,#07101f 0%,#09152a 55%,#17113a 100%);border-bottom:1px solid var(--line)}
-    .hero:before{content:"";position:absolute;width:500px;height:270px;right:-150px;top:70px;background:linear-gradient(140deg,transparent 36%,rgba(111,69,225,.12) 37%,rgba(111,69,225,.02) 68%,transparent 69%);transform:rotate(-12deg);pointer-events:none}
-    .hero-grid{position:relative;min-height:286px;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:18px;padding:28px 0 20px}
-    .hero-copy{position:relative;z-index:2}
-    .hero-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(18,49,77,.68);border:1px solid rgba(96,157,204,.18);border-radius:999px;padding:6px 13px;color:#e5f3ff;font-size:9px;font-weight:750;white-space:nowrap}
-    .hero h1{font-size:clamp(30px,4.1vw,48px);line-height:1.02;letter-spacing:-.055em;margin:13px 0 8px;max-width:520px;font-weight:900}
-    .hero-copy>p{max-width:480px;color:#d1d8e7;font-size:11px;line-height:1.55;margin:0 0 13px}
-    .hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-    .hero-actions .btn{min-height:34px;padding:0 16px;font-size:10px}
-    .hero-stats{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}
-    .stat{display:flex;align-items:center;gap:7px;min-width:88px}
-    .stat-icon{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;color:#c18cff;background:rgba(137,82,255,.15);border:1px solid rgba(169,125,255,.22)}
-    .stat-icon.blue{color:#67aaff;background:rgba(60,132,255,.15);border-color:rgba(95,157,255,.22)}
-    .stat strong{display:block;font-size:13px;line-height:1.1}
-    .stat small{display:block;color:#aab6ca;font-size:7px;margin-top:2px}
-    .hero-art{height:250px;position:relative;display:flex;align-items:center;justify-content:center;min-width:0}
-    .hero-art:before{content:"";position:absolute;width:330px;height:210px;right:8%;top:16px;background:rgba(114,71,255,.22);filter:blur(50px);border-radius:50%}
-    .hero-art img{position:relative;width:110%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 19px 28px rgba(0,0,0,.42));}
-
-    /* Platform ribbon */
-    .platform-ribbon{background:linear-gradient(90deg,#0c172c,#0c1a2d);border-bottom:1px solid var(--line)}
-    .platform-inner{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:17px;flex-wrap:wrap}
-    .platform-label{display:flex;align-items:center;gap:8px;font-size:10px;line-height:1.15;font-weight:850;color:#eff2ff;min-width:105px}
-    .platform-label:before{content:"";height:26px;width:3px;background:linear-gradient(#bd78ff,#6846ff);border-radius:9px}
-    .platform-logo{display:flex;align-items:center;gap:8px;min-width:128px;color:#f1f4fc;font-size:12px;font-weight:850;line-height:1.1;white-space:nowrap}
-    .platform-logo small{display:block;color:#a8b5cb;font-size:8px;font-weight:550;margin-top:3px}
-    .logo-symbol{width:32px;height:32px;display:grid;place-items:center;flex:0 0 32px;font-weight:950;font-size:21px}
-    .shopify-symbol{color:#9ddd43;text-shadow:0 1px 0 #416d14}
-    .neto-symbol{color:#00b7e8;font-size:21px;letter-spacing:-.08em}
-    .wp-symbol{height:30px;width:30px;border:3px solid #4aa9ff;border-radius:50%;color:#65baff;font-family:Georgia,serif;font-size:21px}
-    .big-symbol{color:#fff;font-size:23px;letter-spacing:-.13em;transform:skew(-10deg)}
-
-    /* Services */
-    .services-section{background:radial-gradient(ellipse at 48% 5%,rgba(73,77,156,.1),transparent 40%),#080f20;padding:27px 0 20px}
-    .services-section .section-heading{margin-bottom:17px}
-    .service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-    .service-card{min-height:84px;display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:13px;background:linear-gradient(135deg,#111d34,#141f37);border:1px solid rgba(175,190,225,.11);transition:transform .2s,border-color .2s,background .2s}
-    .service-card:hover{transform:translateY(-3px);border-color:rgba(178,125,255,.48);background:linear-gradient(135deg,#172441,#17213b)}
-    .service-icon{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;color:#bd82ff;background:linear-gradient(135deg,rgba(152,89,255,.2),rgba(51,104,229,.14));font-size:20px;font-weight:900}
-    .service-icon.blue{color:#50aaff}
-    .service-icon.green{color:#92d94e}
-    .service-icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-    .service-card h3{margin:1px 0 4px;font-size:10px;line-height:1.2;letter-spacing:-.01em;font-weight:850}
-    .service-card p{margin:0;color:#bec8da;font-size:8px;line-height:1.42}
-    .service-card a{display:inline-flex;margin-top:5px;color:#ce9cff;font-weight:800;font-size:8px}
-
-    /* Process */
-    .process-section{padding:0 0 11px;background:#080f20}
-    .process-panel{border:1px solid rgba(178,192,229,.12);border-radius:19px;background:linear-gradient(110deg,#101b32,#111d37 60%,#101a31);padding:11px 18px 14px;box-shadow:0 13px 32px rgba(0,0,0,.13)}
-    .process-heading{text-align:center;margin:0 0 9px}
-    .process-heading .section-kicker{font-size:8px;padding:3px 11px}
-    .process-heading h2{font-size:15px;letter-spacing:-.035em;margin:4px 0 0;line-height:1.2}
-    .process-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;align-items:start}
-    .process-step{text-align:center;position:relative;padding:0 5px}
-    .process-step:not(:last-child):after{content:"→";position:absolute;right:-12px;top:15px;color:#f0f2ff;font-size:21px;font-weight:300}
-    .process-icon{width:39px;height:39px;display:grid;place-items:center;margin:0 auto 5px;border-radius:50%;background:linear-gradient(135deg,#9638f0,#6638cf);color:#fff;box-shadow:0 7px 18px rgba(130,56,228,.22)}
-    .process-icon svg{width:19px;height:19px;stroke:white;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-    .process-step h3{font-size:9px;line-height:1.2;margin:0 0 4px;font-weight:850}
-    .process-step p{font-size:8px;line-height:1.35;color:#b8c3d8;margin:0 auto;max-width:145px}
-
-    /* Work */
-    .work-section{padding:10px 0 20px;background:#080f20}
-    .work-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:9px;gap:14px}
-    .work-head .section-heading{text-align:center;margin:0 auto;flex:1}
-    .work-head h2{font-size:17px;margin:5px 0 2px;letter-spacing:-.04em}
-    .work-head p{font-size:8px;color:#aab6cb;margin:0}
-    .work-controls{display:flex;gap:7px;align-items:center}
-    .round-btn{width:28px;height:28px;border-radius:50%;border:1px solid rgba(191,204,232,.23);background:linear-gradient(135deg,#19243b,#121d32);color:#fff;font-size:17px;display:grid;place-items:center;cursor:pointer;transition:.2s}
-    .round-btn:hover{background:#713cdf;border-color:#a66bff}
-    .project-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-    .project-card{overflow:hidden;border-radius:12px;background:#f3f6fb;color:#101827;border:1px solid rgba(232,238,249,.8);box-shadow:0 8px 18px rgba(0,0,0,.17);transition:transform .2s,box-shadow .2s}
-    .project-card:hover{transform:translateY(-4px);box-shadow:0 14px 26px rgba(0,0,0,.26)}
-    .project-card img{width:100%;height:83px;object-fit:cover;object-position:center;border-bottom:1px solid #d5dbe7}
-    .project-info{padding:7px 9px 8px}
-    .project-info h3{font-size:9px;margin:0 0 6px;font-weight:900;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .project-tags{display:flex;gap:5px;flex-wrap:wrap}
-    .project-tags span{padding:3px 7px;border-radius:999px;background:#e5eaf4;color:#24334d;font-size:7px;font-weight:800;white-space:nowrap}
-    .project-tags span.green{background:#ddf5e8;color:#13683f}
-    .project-dots{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:8px}
-    .project-dots button{width:5px;height:5px;border:0;border-radius:50%;padding:0;background:#58627a;cursor:pointer}
-    .project-dots button.active{width:18px;border-radius:8px;background:linear-gradient(90deg,#b05cff,#6848ef)}
-
-    /* Why / tools */
-    .why-section{padding:7px 0 17px;background:#080f20}
-    .why-grid{display:grid;grid-template-columns:1.18fr 1.1fr 1.28fr;gap:18px;align-items:stretch}
-    .why-copy{padding:1px 7px 0 5px}
-    .micro-label{display:inline-flex;align-items:center;border-radius:999px;background:rgba(130,77,220,.18);color:#d4bbff;font-size:7px;letter-spacing:.07em;font-weight:900;padding:4px 8px;text-transform:uppercase}
-    .why-copy h2{font-size:17px;letter-spacing:-.045em;line-height:1.05;margin:8px 0 8px;max-width:250px}
-    .why-list{list-style:none;margin:0;padding:0;display:grid;gap:5px}
-    .why-list li{display:flex;align-items:flex-start;gap:6px;color:#d6deec;font-size:8px;line-height:1.35}
-    .why-list li:before{content:"✓";width:13px;height:13px;flex:0 0 13px;border-radius:50%;display:grid;place-items:center;background:#873de8;color:#fff;font-weight:950;font-size:8px}
-    .proof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:0 15px}
-    .proof-item{min-height:58px;display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:12px;background:linear-gradient(135deg,#121e36,#15213c);border:1px solid rgba(183,196,227,.09)}
-    .proof-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:9px;color:#bc83ff;background:rgba(146,85,255,.14)}
-    .proof-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-    .proof-item strong{display:block;font-size:15px;line-height:1.05}
-    .proof-item small{display:block;color:#aebbd1;font-size:8px;margin-top:4px}
-    .tools-wrap{padding-left:0}
-    .tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
-    .tool{min-height:57px;border-radius:12px;background:linear-gradient(135deg,#121e36,#15213c);border:1px solid rgba(181,195,227,.09);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#dbe4f3;font-size:8px;font-weight:700}
-    .tool-mark{height:25px;width:25px;display:grid;place-items:center;font-size:21px;font-weight:950}
-    .tool-mark.figma{color:#ff7b65}.tool-mark.vscode{color:#53b8f0}.tool-mark.github{color:#f3f5fc}.tool-mark.html{color:#ff754c}.tool-mark.css{color:#58a8ff}.tool-mark.js{color:#f5d34b}
-
-    /* Testimonial placeholder */
-    .feedback-section{background:#080f20;padding:0 0 13px}
-    .feedback-box{min-height:68px;display:grid;grid-template-columns:38px 1fr 1px 38px 150px;align-items:center;gap:12px;border:1px solid rgba(185,198,229,.17);border-radius:17px;padding:11px 17px;background:linear-gradient(110deg,#121b31,#17213a 58%,#121a30);box-shadow:0 9px 22px rgba(0,0,0,.15)}
-    .quote-mark{font-size:48px;color:#b97cff;font-family:Georgia,serif;line-height:.7;font-weight:900}
-    .feedback-copy{font-size:9px;line-height:1.5;color:#d5deed}
-    .feedback-copy b{display:block;color:#e8d7ff;font-size:8px;margin-bottom:3px;text-transform:uppercase;letter-spacing:.07em}
-    .feedback-divider{height:42px;background:var(--line)}
-    .avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#8794b0,#303d58);color:#eaf0ff;font-size:17px}
-    .feedback-source strong{display:block;font-size:9px}.feedback-source small{display:block;color:#9eabc2;font-size:8px;margin-top:3px}
-
-    /* CTA and footer */
-    .cta-section{padding:0 0 17px;background:#080f20}
-    .cta{min-height:67px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 25px;border-radius:17px;background:linear-gradient(105deg,#6932ca 0%,#7d35df 50%,#4027a0 100%);box-shadow:0 12px 30px rgba(88,47,196,.24);position:relative;overflow:hidden}
-    .cta:after{content:"";position:absolute;right:5%;top:-70px;width:190px;height:190px;border-radius:50%;border:1px solid rgba(255,255,255,.13);box-shadow:0 0 0 22px rgba(255,255,255,.03),0 0 0 44px rgba(255,255,255,.025)}
-    .cta-left{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
-    .cta-icon{width:37px;height:37px;color:white;display:grid;place-items:center;font-size:29px}
-    .cta h2{margin:0 0 3px;font-size:17px;letter-spacing:-.04em;line-height:1.15}
-    .cta p{margin:0;color:#eadfff;font-size:9px}
-    .cta .btn{position:relative;z-index:2;min-height:33px;font-size:9px;padding-inline:16px}
-    .site-footer{background:#080e1d;border-top:1px solid rgba(177,191,228,.08);padding:17px 0 11px}
-    .footer-grid{display:grid;grid-template-columns:1.25fr .8fr 1.5fr 1.1fr;gap:23px;padding-bottom:13px}
-    .footer-brand .brand{margin-bottom:8px}
-    .footer-brand p{max-width:200px;font-size:8px;line-height:1.5;color:#99a6bf;margin:0}
-    .footer-col h3{font-size:9px;margin:2px 0 8px;color:#f3f5fb}
-    .footer-links{display:grid;grid-template-columns:1fr 1fr;gap:5px 15px}
-    .footer-links a,.footer-contact a{font-size:8px;color:#aab6cb;transition:color .2s}
-    .footer-links a:hover,.footer-contact a:hover{color:#cf9dff}
-    .footer-contact{display:grid;gap:7px}
-    .footer-contact a{display:flex;align-items:center;gap:7px;overflow-wrap:anywhere}
-    .footer-contact .mini-icon{color:#c18cff;font-size:12px;width:15px;text-align:center}
-    .footer-social{display:flex;gap:7px;margin-top:9px}
-    .footer-social a{width:23px;height:23px;display:grid;place-items:center;border:1px solid rgba(188,202,235,.18);background:#111c33;border-radius:7px;color:#e8edfa;font-size:10px;font-weight:900}
-    .footer-bottom{border-top:1px solid var(--line);padding-top:9px;display:flex;align-items:center;justify-content:space-between;gap:15px;color:#7f8da8;font-size:8px}
-    .footer-bottom span:last-child{color:#aab6cc}
-
-    @media (min-width:1350px){.hero-grid{min-height:330px}.hero-art{height:290px}.hero h1{font-size:52px}.service-card{min-height:94px}.project-card img{height:100px}}
-    @media (max-width:900px){
-      .container{width:min(100% - 40px,var(--max))}.nav-links{gap:15px}.hero-grid{gap:0}.hero h1{font-size:36px}.hero-art{height:220px}.platform-inner{justify-content:center}.platform-label{min-width:auto}.platform-logo{min-width:130px}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service-card{min-height:86px}.why-grid{grid-template-columns:1fr 1fr}.why-copy{grid-column:1 / -1}.why-copy h2{max-width:none}.proof-grid{border-left:0;padding-left:0}.tools-wrap{grid-column:1 / -1}.tools-grid{grid-template-columns:repeat(6,1fr)}.footer-grid{grid-template-columns:1fr 1fr 1.2fr}.footer-brand{grid-column:1 / -1}.footer-brand p{max-width:400px}}
-    @media (max-width:650px){
-      html{scroll-padding-top:66px}.container{width:calc(100% - 30px)}.site-header{height:58px}.nav{gap:10px}.brand-mark{font-size:24px}.brand-title{font-size:14px}.nav-cta{display:none}.menu-toggle{display:grid;place-items:center}.nav-links{display:none;position:absolute;top:57px;left:0;right:0;padding:16px 20px 20px;background:#0a1224;border-bottom:1px solid var(--line);box-shadow:0 20px 30px rgba(0,0,0,.3);align-items:stretch;gap:0;flex-direction:column}.nav-links.open{display:flex}.nav-links a{padding:11px 2px;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px}.hero-grid{grid-template-columns:1fr;gap:3px;padding:31px 0 20px}.hero h1{font-size:36px;max-width:520px}.hero-copy>p{font-size:12px;max-width:520px}.hero-art{height:auto;min-height:180px;margin-top:4px}.hero-art img{width:100%;max-height:235px}.hero-stats{gap:11px 15px;margin-top:16px}.stat{min-width:calc(50% - 10px)}.platform-inner{justify-content:flex-start;padding:14px 0;gap:12px}.platform-label{width:100%;margin-bottom:1px}.platform-logo{min-width:calc(50% - 8px);font-size:11px}.logo-symbol{width:28px;height:28px;flex-basis:28px}.services-section{padding:27px 0 20px}.section-heading h2{font-size:23px}.section-heading p{font-size:10px}.service-grid{grid-template-columns:1fr;gap:9px}.service-card{min-height:75px;padding:12px}.service-card h3{font-size:12px}.service-card p{font-size:10px}.service-icon{width:38px;height:38px;flex-basis:38px}.process-panel{padding:13px 11px}.process-heading h2{font-size:15px}.process-grid{grid-template-columns:1fr;gap:13px}.process-step{display:grid;grid-template-columns:40px 1fr;text-align:left;gap:0 11px;padding:0 5px}.process-step .process-icon{grid-row:1 / span 2;margin:0;width:35px;height:35px}.process-step h3{font-size:11px;margin:2px 0 3px}.process-step p{grid-column:2;max-width:none;font-size:9px;margin:0}.process-step:not(:last-child):after{content:"↓";right:auto;left:15px;top:36px;font-size:14px;color:#ae8aff}.work-section{padding:20px 0}.work-head{align-items:center}.work-head h2{font-size:20px}.work-controls{display:none}.project-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 1px 8px;gap:11px}.project-card{min-width:78%;scroll-snap-align:start}.project-card img{height:125px}.project-info h3{font-size:11px}.project-tags span{font-size:8px}.project-dots{display:none}.why-grid{grid-template-columns:1fr;gap:14px}.why-copy{grid-column:auto}.why-copy h2{font-size:21px;max-width:350px}.why-list li{font-size:10px}.proof-grid{border:0;padding:0;grid-template-columns:repeat(2,1fr)}.proof-item{min-height:64px}.proof-item strong{font-size:16px}.proof-item small{font-size:9px}.tools-wrap{grid-column:auto}.tools-grid{grid-template-columns:repeat(3,1fr)}.tool{min-height:64px;font-size:9px}.feedback-box{grid-template-columns:28px 1fr;gap:8px;padding:13px}.quote-mark{font-size:40px}.feedback-copy{font-size:10px}.feedback-divider,.avatar,.feedback-source{display:none}.cta{align-items:flex-start;flex-direction:column;padding:19px}.cta h2{font-size:19px}.cta p{font-size:10px;line-height:1.5}.cta .btn{align-self:flex-start}.footer-grid{grid-template-columns:1fr 1fr;gap:18px}.footer-brand{grid-column:1 / -1}.footer-col h3{font-size:10px}.footer-links a,.footer-contact a{font-size:9px}.footer-bottom{align-items:flex-start;flex-direction:column;font-size:8px}}
-    @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-  </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070d1b">
+    <meta name="description" content="Pankaj Dev — Ecommerce design and development across Shopify, Neto/Maropost, WordPress, BigCommerce and DecoNetwork. Figma-first design, approval, development and launch.">
+    <meta property="og:title" content="Pankaj Dev | Ecommerce Development & Design">
+    <meta property="og:description" content="Ecommerce design, development, pick slip and order template design, and custom CSS/JS solutions.">
+    <meta property="og:type" content="website">
+    <title>Pankaj Dev | Ecommerce Development & Design</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <style>
+         :root {
+            --bg: #070d1b;
+            --bg2: #0a1224;
+            --bg3: #101a31;
+            --panel: #111b31;
+            --panel2: #17223d;
+            --ink: #f7f8ff;
+            --muted: #aeb9cf;
+            --muted2: #8592ad;
+            --line: rgba(181, 194, 228, .17);
+            --purple: #9048ff;
+            --purple2: #bd79ff;
+            --blue: #438cff;
+            --cyan: #54d5e7;
+            --green: #72e2ba;
+            --white: #fff;
+            --shadow: 0 18px 45px rgba(0, 0, 0, .28);
+            --radius: 18px;
+            --max: 1180px;
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 78px
+        }
+        
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased
+        }
+        
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+        
+        button {
+            font: inherit
+        }
+        
+        img {
+            display: block;
+            max-width: 100%
+        }
+        
+        .container {
+            width: min(var(--max), calc(100% - 64px));
+            margin-inline: auto
+        }
+        
+        .section {
+            position: relative;
+            padding: 42px 0
+        }
+        
+        .section-kicker {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: linear-gradient(100deg, rgba(143, 71, 255, .3), rgba(86, 77, 214, .28));
+            border: 1px solid rgba(185, 139, 255, .15);
+            color: #d9c6ff;
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: .08em;
+            text-transform: uppercase
+        }
+        
+        .section-heading {
+            text-align: center;
+            margin: 0 auto 24px;
+            max-width: 850px
+        }
+        
+        .section-heading h2 {
+            font-size: clamp(22px, 3vw, 30px);
+            letter-spacing: -.045em;
+            line-height: 1.14;
+            margin: 9px 0 5px;
+            font-weight: 850
+        }
+        
+        .section-heading p {
+            font-size: 11px;
+            color: var(--muted);
+            margin: 0
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, #b87cff, #8c6aff, #51c9ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 40px;
+            padding: 0 18px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            background: linear-gradient(110deg, #9a45ff, #663be4);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 850;
+            box-shadow: 0 9px 24px rgba(123, 64, 239, .22);
+            transition: transform .2s, box-shadow .2s, filter .2s;
+            cursor: pointer
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(123, 64, 239, .34);
+            filter: brightness(1.08)
+        }
+        
+        .btn-outline {
+            background: rgba(8, 14, 29, .35);
+            border-color: rgba(220, 227, 247, .5);
+            box-shadow: none;
+            color: #f6f7ff
+        }
+        
+        .btn-white {
+            background: #fff;
+            color: #36146e;
+            box-shadow: none
+        }
+        
+        .arrow {
+            font-size: 16px;
+            line-height: 1
+        }
+        
+        .icon {
+            width: 19px;
+            height: 19px;
+            display: inline-block;
+            flex: 0 0 auto
+        }
+        
+        .icon svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+        /* Header */
+        
+        .site-header {
+            height: 46px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(6, 12, 26, .94);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--line)
+        }
+        
+        .nav {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: max-content
+        }
+        
+        .brand-mark {
+            font-size: 27px;
+            font-weight: 900;
+            letter-spacing: -.12em;
+            line-height: 1;
+            color: #c77bff
+        }
+        
+        .brand-title {
+            font-size: 15px;
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -.04em
+        }
+        
+        .brand-sub {
+            display: block;
+            color: #c4cde0;
+            font-size: 8px;
+            font-weight: 650;
+            line-height: 1.2;
+            margin-top: 2px
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+            color: #edf0fa;
+            font-size: 10px;
+            font-weight: 650
+        }
+        
+        .nav-links a {
+            transition: color .2s
+        }
+        
+        .nav-links a:hover {
+            color: #c78aff
+        }
+        
+        .nav-cta {
+            min-height: 30px;
+            font-size: 9px;
+            padding: 0 15px
+        }
+        
+        .menu-toggle {
+            display: none;
+            width: 36px;
+            height: 34px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            color: #fff;
+            background: #111b31;
+            font-size: 20px;
+            cursor: pointer
+        }
+        /* Hero */
+        
+        .hero {
+            overflow: hidden;
+            position: relative;
+            background: radial-gradient(ellipse at 81% 42%, rgba(108, 64, 234, .24), transparent 36%), radial-gradient(ellipse at 5% 98%, rgba(37, 111, 185, .18), transparent 29%), linear-gradient(112deg, #07101f 0%, #09152a 55%, #17113a 100%);
+            border-bottom: 1px solid var(--line)
+        }
+        
+        .hero:before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 270px;
+            right: -150px;
+            top: 70px;
+            background: linear-gradient(140deg, transparent 36%, rgba(111, 69, 225, .12) 37%, rgba(111, 69, 225, .02) 68%, transparent 69%);
+            transform: rotate(-12deg);
+            pointer-events: none
+        }
+        
+        .hero-grid {
+            position: relative;
+            min-height: 286px;
+            display: grid;
+            grid-template-columns: 1fr 1.05fr;
+            align-items: center;
+            gap: 18px;
+            padding: 28px 0 20px
+        }
+        
+        .hero-copy {
+            position: relative;
+            z-index: 2
+        }
+        
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(18, 49, 77, .68);
+            border: 1px solid rgba(96, 157, 204, .18);
+            border-radius: 999px;
+            padding: 6px 13px;
+            color: #e5f3ff;
+            font-size: 9px;
+            font-weight: 750;
+            white-space: nowrap
+        }
+        
+        .hero h1 {
+            font-size: clamp(30px, 4.1vw, 48px);
+            line-height: 1.02;
+            letter-spacing: -.055em;
+            margin: 13px 0 8px;
+            max-width: 520px;
+            font-weight: 900
+        }
+        
+        .hero-copy>p {
+            max-width: 480px;
+            color: #d1d8e7;
+            font-size: 11px;
+            line-height: 1.55;
+            margin: 0 0 13px
+        }
+        
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+        
+        .hero-actions .btn {
+            min-height: 34px;
+            padding: 0 16px;
+            font-size: 10px
+        }
+        
+        .hero-stats {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 18px
+        }
+        
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 88px
+        }
+        
+        .stat-icon {
+            width: 27px;
+            height: 27px;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            color: #c18cff;
+            background: rgba(137, 82, 255, .15);
+            border: 1px solid rgba(169, 125, 255, .22)
+        }
+        
+        .stat-icon.blue {
+            color: #67aaff;
+            background: rgba(60, 132, 255, .15);
+            border-color: rgba(95, 157, 255, .22)
+        }
+        
+        .stat strong {
+            display: block;
+            font-size: 13px;
+            line-height: 1.1
+        }
+        
+        .stat small {
+            display: block;
+            color: #aab6ca;
+            font-size: 7px;
+            margin-top: 2px
+        }
+        
+        .hero-art {
+            height: 250px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0
+        }
+        
+        .hero-art:before {
+            content: "";
+            position: absolute;
+            width: 330px;
+            height: 210px;
+            right: 8%;
+            top: 16px;
+            background: rgba(114, 71, 255, .22);
+            filter: blur(50px);
+            border-radius: 50%
+        }
+        
+        .hero-art img {
+            position: relative;
+            width: 110%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            filter: drop-shadow(0 19px 28px rgba(0, 0, 0, .42));
+        }
+        /* Platform ribbon */
+        
+        .platform-ribbon {
+            background: linear-gradient(90deg, #0c172c, #0c1a2d);
+            border-bottom: 1px solid var(--line)
+        }
+        
+        .platform-inner {
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 17px;
+            flex-wrap: wrap
+        }
+        
+        .platform-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 10px;
+            line-height: 1.15;
+            font-weight: 850;
+            color: #eff2ff;
+            min-width: 105px
+        }
+        
+        .platform-label:before {
+            content: "";
+            height: 26px;
+            width: 3px;
+            background: linear-gradient(#bd78ff, #6846ff);
+            border-radius: 9px
+        }
+        
+        .platform-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 128px;
+            color: #f1f4fc;
+            font-size: 12px;
+            font-weight: 850;
+            line-height: 1.1;
+            white-space: nowrap
+        }
+        
+        .platform-logo small {
+            display: block;
+            color: #a8b5cb;
+            font-size: 8px;
+            font-weight: 550;
+            margin-top: 3px
+        }
+        
+        .logo-symbol {
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            flex: 0 0 32px;
+            font-weight: 950;
+            font-size: 21px
+        }
+        
+        .shopify-symbol {
+            color: #9ddd43;
+            text-shadow: 0 1px 0 #416d14
+        }
+        
+        .neto-symbol {
+            color: #00b7e8;
+            font-size: 21px;
+            letter-spacing: -.08em
+        }
+        
+        .wp-symbol {
+            height: 30px;
+            width: 30px;
+            /* border: 3px solid #4aa9ff; */
+            border-radius: 50%;
+            color: #65baff;
+            font-family: Georgia, serif;
+            font-size: 21px
+        }
+        
+        .big-symbol {
+            color: #fff;
+            font-size: 23px;
+            letter-spacing: -.13em;
+            transform: skew(-10deg)
+        }
+        /* Services */
+        
+        .services-section {
+            background: radial-gradient(ellipse at 48% 5%, rgba(73, 77, 156, .1), transparent 40%), #080f20;
+            padding: 27px 0 20px
+        }
+        
+        .services-section .section-heading {
+            margin-bottom: 17px
+        }
+        
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px
+        }
+        
+        .service-card {
+            min-height: 84px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 11px 12px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #111d34, #141f37);
+            border: 1px solid rgba(175, 190, 225, .11);
+            transition: transform .2s, border-color .2s, background .2s
+        }
+        
+        .service-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(178, 125, 255, .48);
+            background: linear-gradient(135deg, #172441, #17213b)
+        }
+        
+        .service-icon {
+            width: 34px;
+            height: 34px;
+            flex: 0 0 34px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            color: #bd82ff;
+            background: linear-gradient(135deg, rgba(152, 89, 255, .2), rgba(51, 104, 229, .14));
+            font-size: 20px;
+            font-weight: 900
+        }
+        
+        .service-icon.blue {
+            color: #50aaff
+        }
+        
+        .service-icon.green {
+            color: #92d94e
+        }
+        
+        .service-icon svg {
+            width: 21px;
+            height: 21px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+        
+        .service-card h3 {
+            margin: 1px 0 4px;
+            font-size: 10px;
+            line-height: 1.2;
+            letter-spacing: -.01em;
+            font-weight: 850
+        }
+        
+        .service-card p {
+            margin: 0;
+            color: #bec8da;
+            font-size: 8px;
+            line-height: 1.42
+        }
+        
+        .service-card a {
+            display: inline-flex;
+            margin-top: 5px;
+            color: #ce9cff;
+            font-weight: 800;
+            font-size: 8px
+        }
+        /* Process */
+        
+        .process-section {
+            padding: 0 0 11px;
+            background: #080f20
+        }
+        
+        .process-panel {
+            border: 1px solid rgba(178, 192, 229, .12);
+            border-radius: 19px;
+            background: linear-gradient(110deg, #101b32, #111d37 60%, #101a31);
+            padding: 11px 18px 14px;
+            box-shadow: 0 13px 32px rgba(0, 0, 0, .13)
+        }
+        
+        .process-heading {
+            text-align: center;
+            margin: 0 0 9px
+        }
+        
+        .process-heading .section-kicker {
+            font-size: 8px;
+            padding: 3px 11px
+        }
+        
+        .process-heading h2 {
+            font-size: 15px;
+            letter-spacing: -.035em;
+            margin: 4px 0 0;
+            line-height: 1.2
+        }
+        
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 9px;
+            align-items: start
+        }
+        
+        .process-step {
+            text-align: center;
+            position: relative;
+            padding: 0 5px
+        }
+        
+        .process-step:not(:last-child):after {
+            content: "→";
+            position: absolute;
+            right: -12px;
+            top: 15px;
+            color: #f0f2ff;
+            font-size: 21px;
+            font-weight: 300
+        }
+        
+        .process-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 5px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9638f0, #6638cf);
+            color: #fff;
+            box-shadow: 0 7px 18px rgba(130, 56, 228, .22)
+        }
+        
+        .process-icon svg {
+            width: 19px;
+            height: 19px;
+            stroke: white;
+            fill: none;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+        
+        .process-step h3 {
+            font-size: 9px;
+            line-height: 1.2;
+            margin: 0 0 4px;
+            font-weight: 850
+        }
+        
+        .process-step p {
+            font-size: 8px;
+            line-height: 1.35;
+            color: #b8c3d8;
+            margin: 0 auto;
+            max-width: 145px
+        }
+        /* Work */
+        
+        .work-section {
+            padding: 10px 0 20px;
+            background: #080f20
+        }
+        
+        .work-head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            margin-bottom: 9px;
+            gap: 14px
+        }
+        
+        .work-head .section-heading {
+            text-align: center;
+            margin: 0 auto;
+            flex: 1
+        }
+        
+        .work-head h2 {
+            font-size: 17px;
+            margin: 5px 0 2px;
+            letter-spacing: -.04em
+        }
+        
+        .work-head p {
+            font-size: 8px;
+            color: #aab6cb;
+            margin: 0
+        }
+        
+        .work-controls {
+            display: flex;
+            gap: 7px;
+            align-items: center
+        }
+        
+        .round-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid rgba(191, 204, 232, .23);
+            background: linear-gradient(135deg, #19243b, #121d32);
+            color: #fff;
+            font-size: 17px;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: .2s
+        }
+        
+        .round-btn:hover {
+            background: #713cdf;
+            border-color: #a66bff
+        }
+        
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px
+        }
+        
+        .project-card {
+            overflow: hidden;
+            border-radius: 12px;
+            background: #f3f6fb;
+            color: #101827;
+            border: 1px solid rgba(232, 238, 249, .8);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, .17);
+            transition: transform .2s, box-shadow .2s
+        }
+        
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 26px rgba(0, 0, 0, .26)
+        }
+        
+        .project-card img {
+            width: 100%;
+            height: 83px;
+            object-fit: cover;
+            object-position: center;
+            border-bottom: 1px solid #d5dbe7
+        }
+        
+        .project-info {
+            padding: 7px 9px 8px
+        }
+        
+        .project-info h3 {
+            font-size: 9px;
+            margin: 0 0 6px;
+            font-weight: 900;
+            letter-spacing: -.015em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+        
+        .project-tags {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap
+        }
+        
+        .project-tags span {
+            padding: 3px 7px;
+            border-radius: 999px;
+            background: #e5eaf4;
+            color: #24334d;
+            font-size: 7px;
+            font-weight: 800;
+            white-space: nowrap
+        }
+        
+        .project-tags span.green {
+            background: #ddf5e8;
+            color: #13683f
+        }
+        
+        .project-dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px
+        }
+        
+        .project-dots button {
+            width: 5px;
+            height: 5px;
+            border: 0;
+            border-radius: 50%;
+            padding: 0;
+            background: #58627a;
+            cursor: pointer
+        }
+        
+        .project-dots button.active {
+            width: 18px;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #b05cff, #6848ef)
+        }
+        /* Why / tools */
+        
+        .why-section {
+            padding: 7px 0 17px;
+            background: #080f20
+        }
+        
+        .why-grid {
+            display: grid;
+            grid-template-columns: 1.18fr 1.1fr 1.28fr;
+            gap: 18px;
+            align-items: stretch
+        }
+        
+        .why-copy {
+            padding: 1px 7px 0 5px
+        }
+        
+        .micro-label {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 999px;
+            background: rgba(130, 77, 220, .18);
+            color: #d4bbff;
+            font-size: 7px;
+            letter-spacing: .07em;
+            font-weight: 900;
+            padding: 4px 8px;
+            text-transform: uppercase
+        }
+        
+        .why-copy h2 {
+            font-size: 17px;
+            letter-spacing: -.045em;
+            line-height: 1.05;
+            margin: 8px 0 8px;
+            max-width: 250px
+        }
+        
+        .why-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 5px
+        }
+        
+        .why-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            color: #d6deec;
+            font-size: 8px;
+            line-height: 1.35
+        }
+        
+        .why-list li:before {
+            content: "✓";
+            width: 13px;
+            height: 13px;
+            flex: 0 0 13px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #873de8;
+            color: #fff;
+            font-weight: 950;
+            font-size: 8px
+        }
+        
+        .proof-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 9px;
+            border-left: 1px solid var(--line);
+            border-right: 1px solid var(--line);
+            padding: 0 15px
+        }
+        
+        .proof-item {
+            min-height: 58px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 10px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #121e36, #15213c);
+            border: 1px solid rgba(183, 196, 227, .09)
+        }
+        
+        .proof-icon {
+            width: 30px;
+            height: 30px;
+            flex: 0 0 30px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            color: #bc83ff;
+            background: rgba(146, 85, 255, .14)
+        }
+        
+        .proof-icon svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+        
+        .proof-item strong {
+            display: block;
+            font-size: 15px;
+            line-height: 1.05
+        }
+        
+        .proof-item small {
+            display: block;
+            color: #aebbd1;
+            font-size: 8px;
+            margin-top: 4px
+        }
+        
+        .tools-wrap {
+            padding-left: 0
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 8px
+        }
+        
+        .tool {
+            min-height: 57px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #121e36, #15213c);
+            border: 1px solid rgba(181, 195, 227, .09);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            color: #dbe4f3;
+            font-size: 8px;
+            font-weight: 700
+        }
+        
+        .tool-mark {
+            height: 25px;
+            width: 25px;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+            font-weight: 950
+        }
+        
+        .tool-mark.figma {
+            color: #ff7b65
+        }
+        
+        .tool-mark.vscode {
+            color: #53b8f0
+        }
+        
+        .tool-mark.github {
+            color: #f3f5fc
+        }
+        
+        .tool-mark.html {
+            color: #ff754c
+        }
+        
+        .tool-mark.css {
+            color: #58a8ff
+        }
+        
+        .tool-mark.js {
+            color: #f5d34b
+        }
+        /* Testimonial placeholder */
+        
+        .feedback-section {
+            background: #080f20;
+            padding: 0 0 13px
+        }
+        
+        .feedback-box {
+            min-height: 68px;
+            display: grid;
+            grid-template-columns: 38px 1fr 1px 38px 150px;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid rgba(185, 198, 229, .17);
+            border-radius: 17px;
+            padding: 11px 17px;
+            background: linear-gradient(110deg, #121b31, #17213a 58%, #121a30);
+            box-shadow: 0 9px 22px rgba(0, 0, 0, .15)
+        }
+        
+        .quote-mark {
+            font-size: 48px;
+            color: #b97cff;
+            font-family: Georgia, serif;
+            line-height: .7;
+            font-weight: 900
+        }
+        
+        .feedback-copy {
+            font-size: 9px;
+            line-height: 1.5;
+            color: #d5deed
+        }
+        
+        .feedback-copy b {
+            display: block;
+            color: #e8d7ff;
+            font-size: 8px;
+            margin-bottom: 3px;
+            text-transform: uppercase;
+            letter-spacing: .07em
+        }
+        
+        .feedback-divider {
+            height: 42px;
+            background: var(--line)
+        }
+        
+        .avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #8794b0, #303d58);
+            color: #eaf0ff;
+            font-size: 17px
+        }
+        
+        .feedback-source strong {
+            display: block;
+            font-size: 9px
+        }
+        
+        .feedback-source small {
+            display: block;
+            color: #9eabc2;
+            font-size: 8px;
+            margin-top: 3px
+        }
+        /* CTA and footer */
+        
+        .cta-section {
+            padding: 0 0 17px;
+            background: #080f20
+        }
+        
+        .cta {
+            min-height: 67px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 14px 25px;
+            border-radius: 17px;
+            background: linear-gradient(105deg, #6932ca 0%, #7d35df 50%, #4027a0 100%);
+            box-shadow: 0 12px 30px rgba(88, 47, 196, .24);
+            position: relative;
+            overflow: hidden
+        }
+        
+        .cta:after {
+            content: "";
+            position: absolute;
+            right: 5%;
+            top: -70px;
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, .13);
+            box-shadow: 0 0 0 22px rgba(255, 255, 255, .03), 0 0 0 44px rgba(255, 255, 255, .025)
+        }
+        
+        .cta-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            z-index: 1
+        }
+        
+        .cta-icon {
+            width: 37px;
+            height: 37px;
+            color: white;
+            display: grid;
+            place-items: center;
+            font-size: 29px
+        }
+        
+        .cta h2 {
+            margin: 0 0 3px;
+            font-size: 17px;
+            letter-spacing: -.04em;
+            line-height: 1.15
+        }
+        
+        .cta p {
+            margin: 0;
+            color: #eadfff;
+            font-size: 9px
+        }
+        
+        .cta .btn {
+            position: relative;
+            z-index: 2;
+            min-height: 33px;
+            font-size: 9px;
+            padding-inline: 16px
+        }
+        
+        .site-footer {
+            background: #080e1d;
+            border-top: 1px solid rgba(177, 191, 228, .08);
+            padding: 17px 0 11px
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.25fr .8fr 1.5fr 1.1fr;
+            gap: 23px;
+            padding-bottom: 13px
+        }
+        
+        .footer-brand .brand {
+            margin-bottom: 8px
+        }
+        
+        .footer-brand p {
+            max-width: 200px;
+            font-size: 8px;
+            line-height: 1.5;
+            color: #99a6bf;
+            margin: 0
+        }
+        
+        .footer-col h3 {
+            font-size: 9px;
+            margin: 2px 0 8px;
+            color: #f3f5fb
+        }
+        
+        .footer-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px 15px
+        }
+        
+        .footer-links a,
+        .footer-contact a {
+            font-size: 8px;
+            color: #aab6cb;
+            transition: color .2s
+        }
+        
+        .footer-links a:hover,
+        .footer-contact a:hover {
+            color: #cf9dff
+        }
+        
+        .footer-contact {
+            display: grid;
+            gap: 7px
+        }
+        
+        .footer-contact a {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            overflow-wrap: anywhere
+        }
+        
+        .footer-contact .mini-icon {
+            color: #c18cff;
+            font-size: 12px;
+            width: 15px;
+            text-align: center
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 7px;
+            margin-top: 9px
+        }
+        
+        .footer-social a {
+            width: 23px;
+            height: 23px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(188, 202, 235, .18);
+            background: #111c33;
+            border-radius: 7px;
+            color: #e8edfa;
+            font-size: 10px;
+            font-weight: 900
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid var(--line);
+            padding-top: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            color: #7f8da8;
+            font-size: 8px
+        }
+        
+        .footer-bottom span:last-child {
+            color: #aab6cc
+        }
+        
+        @media (min-width:1350px) {
+            .hero-grid {
+                min-height: 330px
+            }
+            .hero-art {
+                height: 290px
+            }
+            .hero h1 {
+                font-size: 52px
+            }
+            .service-card {
+                min-height: 94px
+            }
+            .project-card img {
+                height: 100px
+            }
+        }
+        
+        @media (max-width:900px) {
+            .container {
+                width: min(100% - 40px, var(--max))
+            }
+            .nav-links {
+                gap: 15px
+            }
+            .hero-grid {
+                gap: 0
+            }
+            .hero h1 {
+                font-size: 36px
+            }
+            .hero-art {
+                height: 220px
+            }
+            .platform-inner {
+                justify-content: center
+            }
+            .platform-label {
+                min-width: auto
+            }
+            .platform-logo {
+                min-width: 130px
+            }
+            .service-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+            .service-card {
+                min-height: 86px
+            }
+            .why-grid {
+                grid-template-columns: 1fr 1fr
+            }
+            .why-copy {
+                grid-column: 1 / -1
+            }
+            .why-copy h2 {
+                max-width: none
+            }
+            .proof-grid {
+                border-left: 0;
+                padding-left: 0
+            }
+            .tools-wrap {
+                grid-column: 1 / -1
+            }
+            .tools-grid {
+                grid-template-columns: repeat(6, 1fr)
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr 1.2fr
+            }
+            .footer-brand {
+                grid-column: 1 / -1
+            }
+            .footer-brand p {
+                max-width: 400px
+            }
+        }
+        
+        @media (max-width:650px) {
+            html {
+                scroll-padding-top: 66px
+            }
+            .container {
+                width: calc(100% - 30px)
+            }
+            .site-header {
+                height: 58px
+            }
+            .nav {
+                gap: 10px
+            }
+            .brand-mark {
+                font-size: 24px
+            }
+            .brand-title {
+                font-size: 14px
+            }
+            .nav-cta {
+                display: none
+            }
+            .menu-toggle {
+                display: grid;
+                place-items: center
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 57px;
+                left: 0;
+                right: 0;
+                padding: 16px 20px 20px;
+                background: #0a1224;
+                border-bottom: 1px solid var(--line);
+                box-shadow: 0 20px 30px rgba(0, 0, 0, .3);
+                align-items: stretch;
+                gap: 0;
+                flex-direction: column
+            }
+            .nav-links.open {
+                display: flex
+            }
+            .nav-links a {
+                padding: 11px 2px;
+                border-bottom: 1px solid rgba(255, 255, 255, .06);
+                font-size: 12px
+            }
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 3px;
+                padding: 31px 0 20px
+            }
+            .hero h1 {
+                font-size: 36px;
+                max-width: 520px
+            }
+            .hero-copy>p {
+                font-size: 12px;
+                max-width: 520px
+            }
+            .hero-art {
+                height: auto;
+                min-height: 180px;
+                margin-top: 4px
+            }
+            .hero-art img {
+                width: 100%;
+                max-height: 235px
+            }
+            .hero-stats {
+                gap: 11px 15px;
+                margin-top: 16px
+            }
+            .stat {
+                min-width: calc(50% - 10px)
+            }
+            .platform-inner {
+                justify-content: flex-start;
+                padding: 14px 0;
+                gap: 12px
+            }
+            .platform-label {
+                width: 100%;
+                margin-bottom: 1px
+            }
+            .platform-logo {
+                min-width: calc(50% - 8px);
+                font-size: 11px
+            }
+            .logo-symbol {
+                width: 28px;
+                height: 28px;
+                flex-basis: 28px
+            }
+            .services-section {
+                padding: 27px 0 20px
+            }
+            .section-heading h2 {
+                font-size: 23px
+            }
+            .section-heading p {
+                font-size: 10px
+            }
+            .service-grid {
+                grid-template-columns: 1fr;
+                gap: 9px
+            }
+            .service-card {
+                min-height: 75px;
+                padding: 12px
+            }
+            .service-card h3 {
+                font-size: 12px
+            }
+            .service-card p {
+                font-size: 10px
+            }
+            .service-icon {
+                width: 38px;
+                height: 38px;
+                flex-basis: 38px
+            }
+            .process-panel {
+                padding: 13px 11px
+            }
+            .process-heading h2 {
+                font-size: 15px
+            }
+            .process-grid {
+                grid-template-columns: 1fr;
+                gap: 13px
+            }
+            .process-step {
+                display: grid;
+                grid-template-columns: 40px 1fr;
+                text-align: left;
+                gap: 0 11px;
+                padding: 0 5px
+            }
+            .process-step .process-icon {
+                grid-row: 1 / span 2;
+                margin: 0;
+                width: 35px;
+                height: 35px
+            }
+            .process-step h3 {
+                font-size: 11px;
+                margin: 2px 0 3px
+            }
+            .process-step p {
+                grid-column: 2;
+                max-width: none;
+                font-size: 9px;
+                margin: 0
+            }
+            .process-step:not(:last-child):after {
+                content: "↓";
+                right: auto;
+                left: 15px;
+                top: 36px;
+                font-size: 14px;
+                color: #ae8aff
+            }
+            .work-section {
+                padding: 20px 0
+            }
+            .work-head {
+                align-items: center
+            }
+            .work-head h2 {
+                font-size: 20px
+            }
+            .work-controls {
+                display: none
+            }
+            .project-grid {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                padding: 2px 1px 8px;
+                gap: 11px
+            }
+            .project-card {
+                min-width: 78%;
+                scroll-snap-align: start
+            }
+            .project-card img {
+                height: 125px
+            }
+            .project-info h3 {
+                font-size: 11px
+            }
+            .project-tags span {
+                font-size: 8px
+            }
+            .project-dots {
+                display: none
+            }
+            .why-grid {
+                grid-template-columns: 1fr;
+                gap: 14px
+            }
+            .why-copy {
+                grid-column: auto
+            }
+            .why-copy h2 {
+                font-size: 21px;
+                max-width: 350px
+            }
+            .why-list li {
+                font-size: 10px
+            }
+            .proof-grid {
+                border: 0;
+                padding: 0;
+                grid-template-columns: repeat(2, 1fr)
+            }
+            .proof-item {
+                min-height: 64px
+            }
+            .proof-item strong {
+                font-size: 16px
+            }
+            .proof-item small {
+                font-size: 9px
+            }
+            .tools-wrap {
+                grid-column: auto
+            }
+            .tools-grid {
+                grid-template-columns: repeat(3, 1fr)
+            }
+            .tool {
+                min-height: 64px;
+                font-size: 9px
+            }
+            .feedback-box {
+                grid-template-columns: 28px 1fr;
+                gap: 8px;
+                padding: 13px
+            }
+            .quote-mark {
+                font-size: 40px
+            }
+            .feedback-copy {
+                font-size: 10px
+            }
+            .feedback-divider,
+            .avatar,
+            .feedback-source {
+                display: none
+            }
+            .cta {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 19px
+            }
+            .cta h2 {
+                font-size: 19px
+            }
+            .cta p {
+                font-size: 10px;
+                line-height: 1.5
+            }
+            .cta .btn {
+                align-self: flex-start
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 18px
+            }
+            .footer-brand {
+                grid-column: 1 / -1
+            }
+            .footer-col h3 {
+                font-size: 10px
+            }
+            .footer-links a,
+            .footer-contact a {
+                font-size: 9px
+            }
+            .footer-bottom {
+                align-items: flex-start;
+                flex-direction: column;
+                font-size: 8px
+            }
+        }
+        
+        @media (prefers-reduced-motion:reduce) {
+            * {
+                scroll-behavior: auto!important;
+                transition: none!important
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <header class="site-header">
-    <div class="container nav">
-      <a class="brand" href="#home" aria-label="Sahil Dev home">
-        <span class="brand-mark">&lt;/&gt;</span>
-        <span><span class="brand-title">Sahil Dev</span><span class="brand-sub">Ecommerce &amp; Web Solutions</span></span>
-      </a>
-      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#home">Home</a><a href="#services">Services</a><a href="#process">Process</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
-      </nav>
-      <a class="btn nav-cta" href="mailto:pnkajkumar545@gmail.com?subject=Free%20Ecommerce%20Consultation">Get a Free Consultation <span class="arrow">→</span></a>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-pill">Shopify • Neto/Maropost • WordPress • BigCommerce</div>
-          <h1>End-to-End Ecommerce Development <span class="gradient-text">&amp; Design</span> Solutions</h1>
-          <p>I design, develop and optimise online stores across multiple platforms, build custom features, integrations and business solutions — with a focus on design, speed and real business growth.</p>
-          <div class="hero-actions">
-            <a class="btn" href="#contact">Get a Free Consultation <span class="arrow">→</span></a>
-            <a class="btn btn-outline" href="#work"><span aria-hidden="true">▷</span> View My Work</a>
-          </div>
-          <div class="hero-stats" aria-label="Experience highlights">
-            <div class="stat"><span class="stat-icon"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18M8 13h3v3H8z"/></svg></span><span><strong>6+ Years</strong><small>Experience</small></span></div>
-            <div class="stat"><span class="stat-icon blue"><svg class="icon" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></svg></span><span><strong>Multi-Platform</strong><small>Ecommerce Expertise</small></span></div>
-            <div class="stat"><span class="stat-icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span><strong>Figma First</strong><small>Design Approval</small></span></div>
-            <div class="stat"><span class="stat-icon blue"><svg class="icon" viewBox="0 0 24 24"><path d="M4 14a8 8 0 1 1 16 0v4a2 2 0 0 1-2 2h-2v-6h4M4 14v6h4v-6H4Z"/><path d="M12 22h3"/></svg></span><span><strong>Ongoing</strong><small>Support &amp; Updates</small></span></div>
-          </div>
+    <header class="site-header">
+        <div class="container nav">
+            <a class="brand" href="#home" aria-label="Pankaj Dev home">
+                <span class="brand-mark">&lt;/&gt;</span>
+                <span><span class="brand-title">Pankaj Dev</span><span class="brand-sub">Ecommerce &amp; Web Solutions</span></span>
+            </a>
+            <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+                <a href="#home">Home</a><a href="#services">Services</a><a href="#process">Process</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+            </nav>
+            <a class="btn nav-cta" href="mailto:pnkajkumar545@gmail.com?subject=Free%20Ecommerce%20Consultation">Get a Free Consultation <span class="arrow">→</span></a>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
         </div>
-        <div class="hero-art" aria-label="Responsive ecommerce storefront preview">
-          <img src="assets/hero-devices.webp" alt="Laptop and mobile phone showing a responsive ecommerce storefront concept" fetchpriority="high">
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <div class="hero-pill">Shopify • Neto/Maropost • WordPress • BigCommerce</div>
+                    <h1>End-to-End Ecommerce Development <span class="gradient-text">&amp; Design</span> Solutions</h1>
+                    <p>I design, develop and optimise online stores across multiple platforms, build custom features, integrations and business solutions — with a focus on design, speed and real business growth.</p>
+                    <div class="hero-actions">
+                        <a class="btn" href="#contact">Get a Free Consultation <span class="arrow">→</span></a>
+                        <a class="btn btn-outline" href="#work"><span aria-hidden="true">▷</span> View My Work</a>
+                    </div>
+                    <div class="hero-stats" aria-label="Experience highlights">
+                        <div class="stat"><span class="stat-icon"><svg viewBox="0 -43.5 1111 1111" class="icon" version="1.1" xmlns="http://www.w3.org/2000/svg" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --><path d="M972.8 548.571429c0-222.354286-179.931429-402.285714-402.285714-402.285715s-402.285714 179.931429-402.285715 402.285715 179.931429 402.285714 402.285715 402.285714 402.285714-179.931429 402.285714-402.285714z m-716.8 0c0-173.348571 141.165714-314.514286 314.514286-314.514286s314.514286 141.165714 314.514285 314.514286-141.165714 314.514286-314.514285 314.514285-314.514286-141.165714-314.514286-314.514285z" fill="#0C92F2"></path><path d="M526.628571 212.114286h87.771429v117.028571h-87.771429zM526.628571 768h87.771429v117.028571h-87.771429zM424.228571 102.4c-32.914286-32.182857-77.531429-49.737143-125.074285-49.005714-97.28 1.462857-174.08 81.92-172.617143 178.468571 0.731429 46.811429 20.48 91.428571 53.394286 122.88 8.045714 8.045714 17.554286 15.36 27.062857 21.211429l47.542857-73.874286c-5.12-2.925714-9.508571-6.582857-13.165714-10.971429-16.822857-16.091429-26.331429-38.034286-27.062858-61.44-0.731429-48.274286 38.034286-88.502857 86.308572-89.234285 23.405714-0.731429 46.08 8.777143 62.171428 24.868571 8.045714 8.045714 14.628571 17.554286 19.748572 27.794286l87.771428-35.108572c-8.777143-20.48-29.257143-39.497143-46.08-55.588571zM943.542857 373.028571c9.508571-6.582857 18.285714-13.897143 26.331429-21.942857 32.182857-32.914286 49.737143-77.531429 49.005714-125.074285-1.462857-97.28-81.92-174.08-178.468571-172.617143-46.811429 0.731429-91.428571 20.48-122.88 53.394285-10.24 10.24-31.451429 43.885714-37.302858 57.782858l81.92 32.182857c0.731429-0.731429 1.462857-2.194286 2.194286-3.657143 2.194286-2.925714 4.388571-7.314286 7.314286-10.971429 2.925714-4.388571 5.12-8.045714 7.314286-10.971428 0.731429-1.462857 2.194286-2.925714 2.194285-3.657143 16.091429-16.091429 38.034286-26.331429 61.44-26.331429 48.274286-0.731429 88.502857 38.034286 89.234286 86.308572 0.731429 23.405714-8.777143 46.08-24.868571 62.171428-3.657143 4.388571-8.045714 8.045714-13.165715 10.971429-2.194286 1.462857-5.12 2.925714-7.314285 4.388571l42.422857 76.8c5.12-2.194286 10.24-5.12 14.628571-8.777143z" fill="#0C92F2"></path><path d="M570.514286 548.571429m-131.657143 0a131.657143 131.657143 0 1 0 263.314286 0 131.657143 131.657143 0 1 0-263.314286 0Z" fill="#A8C8E6"></path><path d="M457.874286 480.548571c-1.462857 2.194286-7.314286 13.165714-8.777143 17.554286-6.582857 15.36-10.24 32.182857-10.24 50.468572 0 72.411429 59.245714 131.657143 131.657143 131.657142v-131.657142" fill="#61B6F2"></path><path d="M570.514286 680.228571c73.142857 0 131.657143-59.245714 131.657143-131.657142 0-17.554286-13.165714-58.514286-15.36-62.171429-0.731429-2.194286-2.194286-3.657143-2.925715-5.851429-0.731429-1.462857-112.64 68.022857-112.64 68.022858l-0.731428 131.657142z" fill="#FC830A"></path><path d="M310.857143 731.428571l62.171428 62.171429s0 4.388571-135.314285 135.314286c-54.857143 51.931429-113.371429-10.971429-113.371429-10.971429l186.514286-186.514286zM782.628571 808.96l62.171429-62.171429 171.885714 171.885715s-45.348571 52.662857-113.371428 10.971428c-120.685714-118.491429-120.685714-120.685714-120.685715-120.685714zM241.371429 504.685714h109.714285v87.771429h-109.714285zM789.942857 504.685714h117.028572v87.771429h-117.028572z" fill="#0C92F2"></path></g></svg></span><span><strong>6+ Years</strong><small>Experience</small></span></div>
+                        <div class="stat"><span class="stat-icon blue"><svg viewBox="0 0 512 512" id="Layer_1" version="1.1" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <g id="_x30_25_E-Commerce_Optimization"> <g> <g> <g> <g> <path d="M399.008,472.459c0,19.638-15.898,35.537-35.536,35.537s-35.537-15.899-35.537-35.537 c0-19.637,15.899-35.537,35.537-35.537S399.008,452.822,399.008,472.459z" style="fill:#FC8A8A;"></path> </g> <g> <path d="M210.611,472.459c0,19.638-15.898,35.537-35.536,35.537s-35.537-15.899-35.537-35.537 c0-19.637,15.899-35.537,35.537-35.537S210.611,452.822,210.611,472.459z" style="fill:#FC8A8A;"></path> </g> </g> <g> <g> <path d="M399.005,472.478c0,19.639-15.88,35.519-35.52,35.519c-14.479,0-26.959-8.64-32.479-21.04 c4.44,2,9.36,3.12,14.52,3.12c19.639,0,35.559-15.92,35.559-35.559c0-5.16-1.12-10.08-3.12-14.52 C390.366,445.518,399.005,457.997,399.005,472.478z" style="fill:#F96363;"></path> </g> <g> <path d="M210.607,472.478c0,19.639-15.88,35.519-35.519,35.519c-14.48,0-26.96-8.64-32.48-21.04 c4.44,2,9.36,3.12,14.52,3.12c19.639,0,35.559-15.92,35.559-35.559c0-5.16-1.12-10.08-3.12-14.52 C201.968,445.518,210.607,457.997,210.607,472.478z" style="fill:#F96363;"></path> </g> </g> <g> <path d="M507.416,141.603L461.017,337.68c-2.32,9.72-10.96,16.56-20.92,16.56H137.022 c-11.44,0-21.72,4.6-29.2,12.08c-2.601,2.6-4.8,5.48-6.64,8.72l43.439-259.876h341.875 C500.336,115.163,510.576,128.082,507.416,141.603z" style="fill:#D3D8D9;"></path> </g> <g> <path d="M195.248,115.163L155.289,354.24h-18.28c-11.44,0-21.719,4.6-29.2,12.08 c-2.6,2.6-4.8,5.48-6.64,8.72l43.439-259.876L195.248,115.163L195.248,115.163z" style="fill:#EDEDED;"></path> </g> <g> <path d="M507.416,141.603l-46.4,196.077c-2.319,9.72-10.96,16.56-20.92,16.56h-50.639 c9.96,0,18.599-6.84,20.92-16.56l46.399-196.077c3.16-13.521-7.079-26.44-20.92-26.44h50.64 C500.336,115.163,510.576,128.082,507.416,141.603z" style="fill:#A8B1B3;"></path> </g> </g> <g> <g> <ellipse cx="315.595" cy="178.716" rx="137.359" ry="137.358" style="fill:#7AD1F9;" transform="matrix(0.1602 -0.9871 0.9871 0.1602 88.6292 461.6057)"></ellipse> <path d="M315.558,320.035c-77.944,0-141.357-63.413-141.357-141.357S237.614,37.321,315.558,37.321 s141.357,63.413,141.357,141.357S393.502,320.035,315.558,320.035z M315.558,45.32c-73.534,0-133.357,59.823-133.357,133.357 s59.823,133.357,133.357,133.357s133.357-59.823,133.357-133.357S389.092,45.32,315.558,45.32z" style="fill:#333333;"></path> </g> <g> <ellipse cx="315.595" cy="178.716" rx="137.359" ry="137.358" style="fill:#7AD1F9;" transform="matrix(0.1602 -0.9871 0.9871 0.1602 88.6292 461.6057)"></ellipse> </g> <g> <path d="M352.086,98.203c0,64.599-52.4,116.998-116.998,116.998c-19.88,0-38.559-4.96-54.959-13.679 c-1.28-7.44-1.92-15.08-1.92-22.84c0-75.839,61.519-137.358,137.357-137.358c7.761,0,15.36,0.64,22.8,1.92 C347.126,59.643,352.086,78.323,352.086,98.203z" style="fill:#A6E1FB;"></path> </g> <g> <path d="M452.924,178.682c0,75.839-61.52,137.358-137.358,137.358 c-48.199,0-90.638-24.839-115.117-62.438c21.559,14.079,47.279,22.24,74.919,22.24c75.839,0,137.357-61.519,137.357-137.358 c0-27.64-8.199-53.36-22.24-74.919C428.085,88.083,452.924,130.483,452.924,178.682z" style="fill:#4CC3F7;"></path> </g> <g> <ellipse cx="315.559" cy="178.677" rx="74.305" ry="137.357" style="fill:#A6E1FB;"></ellipse> </g> <g> <path d="M352.086,98.203c0,61.639-47.719,112.159-108.199,116.638c-1.72-11.52-2.64-23.64-2.64-36.16 c0-75.839,33.28-137.358,74.318-137.358c9.24,0,18.04,3.12,26.2,8.8C348.405,64.803,352.086,81.043,352.086,98.203z" style="fill:#D3F0FD;"></path> </g> <g> <path d="M386.565,219.081c-9.319,56.119-37.559,96.958-70.999,96.958 c-20.679,0-39.359-15.599-52.839-40.799c4.16,0.4,8.4,0.6,12.64,0.6C321.086,275.84,361.605,253.481,386.565,219.081z" style="fill:#7AD1F9;"></path> </g> <path d="M506.436,120.827c-4.84-6.16-12.119-9.681-19.92-9.681h-46.807 C415.708,67.2,369.059,37.32,315.557,37.32S215.406,67.2,191.405,111.146H149.34l10.855-64.951 c1.926-11.523-1.301-23.246-8.848-32.16c-7.551-8.918-18.582-14.031-30.265-14.031H56.343c-2.211,0-4,1.789-4,4s1.789,4,4,4 h64.741c9.328,0,18.133,4.082,24.16,11.199c6.023,7.117,8.601,16.472,7.062,25.671L97.338,373.777 c-3.596,6.482-5.656,13.897-5.656,21.805c0,25,20.36,45.359,45.36,45.359h14.263c-9.555,7.223-15.768,18.643-15.768,31.517 c0,21.8,17.738,39.538,39.538,39.538s39.535-17.738,39.535-39.538c0-12.874-6.212-24.295-15.765-31.517h140.856 c-9.555,7.223-15.768,18.643-15.768,31.517c0,21.8,17.738,39.538,39.538,39.538s39.535-17.738,39.535-39.538 c0-21.801-17.734-39.535-39.535-39.535c-0.117,0-226.429,0.018-226.429,0.018c-20.6,0-37.36-16.76-37.36-37.359 c0-6.985,1.963-13.5,5.312-19.093c0.589-0.987,1.223-1.929,1.884-2.845c0.329-0.45,0.653-0.903,1.001-1.338 c0.537-0.677,1.124-1.318,1.711-1.959c6.832-7.411,16.593-12.086,27.452-12.086c0.069,0,0.128-0.036,0.197-0.04h302.878 c11.84,0,22.04-8.04,24.799-19.639l46.4-196.077C513.117,134.866,511.317,126.946,506.436,120.827z M363.124,440.941h0.354 c0.024,0,0.044-0.014,0.067-0.014c17.352,0.041,31.46,14.17,31.46,31.531c0,17.39-14.148,31.539-31.535,31.539 c-17.39,0-31.539-14.148-31.539-31.539C331.933,455.189,345.895,441.13,363.124,440.941z M174.728,440.941h0.694 c17.225,0.188,31.188,14.248,31.188,31.517c0,17.39-14.148,31.539-31.535,31.539c-17.39,0-31.539-14.148-31.539-31.539 C143.537,455.189,157.5,441.13,174.728,440.941z M237.303,182.677c0.345,22.253,3.548,43.226,8.976,61.772 c-10.913,6.161-21.049,13.847-30.194,22.925c-20.225-22.657-32.821-52.237-33.784-84.697H237.303z M311.558,311.804 c-23.609-2.525-44.136-27.244-55.868-63.312c17.152-8.635,36.101-13.431,55.868-14.006V311.804z M319.558,234.487 c19.768,0.574,38.719,5.371,55.872,14.005c-11.732,36.069-32.261,60.788-55.872,63.313V234.487z M319.558,226.487v-43.81h66.254 c-0.327,20.89-3.19,40.585-8.038,58.013C359.854,231.897,340.116,227.05,319.558,226.487z M319.558,174.677v-43.814 c20.56-0.563,40.296-5.413,58.213-14.208c4.85,17.43,7.714,37.127,8.041,58.021L319.558,174.677L319.558,174.677z M319.558,122.864V45.55c23.611,2.525,44.139,27.244,55.872,63.312C358.278,117.494,339.327,122.289,319.558,122.864z M346.601,49.006c24.197,5.794,45.86,18.172,62.947,35.167c-8.258,8.219-17.383,15.221-27.185,20.918 C373.963,80.366,361.476,60.642,346.601,49.006z M311.558,45.55v77.313c-19.767-0.574-38.715-5.374-55.866-14.008 C267.425,72.791,287.951,48.076,311.558,45.55z M248.758,105.086c-9.803-5.697-18.927-12.699-27.185-20.919 c17.087-16.993,38.747-29.369,62.942-35.162C269.643,60.642,257.157,80.364,248.758,105.086z M311.558,130.864v43.814h-66.25 c0.327-20.89,3.19-40.585,8.038-58.014C271.264,125.455,291.001,130.301,311.558,130.864z M311.558,182.677v43.81 c-20.558,0.563-40.292,5.417-58.209,14.214c-4.85-17.43-7.714-37.129-8.041-58.023h66.25V182.677z M248.747,252.268 c8.393,24.72,20.879,44.43,35.741,56.074c-24.185-5.796-45.838-18.17-62.919-35.159 C229.826,264.965,238.948,257.965,248.747,252.268z M382.364,252.263c9.803,5.697,18.927,12.698,27.185,20.918 c-17.093,17.001-38.763,29.382-62.97,35.172C361.462,296.721,373.96,276.998,382.364,252.263z M415.042,267.362 c-9.146-9.077-19.281-16.767-30.197-22.927c5.429-18.539,8.626-39.51,8.972-61.758h54.997 C447.851,215.132,435.259,244.706,415.042,267.362z M393.816,174.677c-0.345-22.252-3.542-43.23-8.973-61.772 c10.913-6.159,21.046-13.845,30.191-22.921c20.222,22.657,32.817,52.235,33.78,84.693L393.816,174.677L393.816,174.677z M216.076,89.991c9.146,9.078,19.281,16.767,30.197,22.927c-5.429,18.539-8.624,39.511-8.97,61.759h-55.001 C183.265,142.223,195.857,112.647,216.076,89.991z M503.516,140.706l-46.399,196.037c-1.88,7.96-8.88,13.479-17,13.479H137.002 c-10.917,0-21.234,3.839-29.433,10.874l40.436-241.95h39.387c-8.444,18.106-13.191,38.27-13.191,59.531 c0,77.944,63.413,141.357,141.357,141.357s141.357-63.413,141.357-141.357c0-21.261-4.747-41.425-13.191-59.531h42.792 c5.36,0,10.32,2.44,13.68,6.64C503.516,129.987,504.756,135.426,503.516,140.706z" style="fill:#333333;"></path> </g> <g> <path d="M49.999,350.198H4c-2.211,0-4-1.789-4-4s1.789-4,4-4h45.999c2.211,0,4,1.789,4,4 S52.21,350.198,49.999,350.198z" style="fill:#333333;"></path> </g> <g> <path d="M64.64,310.64H4c-2.211,0-4-1.789-4-4s1.789-4,4-4h60.64c2.211,0,4,1.789,4,4 S66.851,310.64,64.64,310.64z" style="fill:#333333;"></path> </g> <g> <path d="M79.237,271.082H4c-2.211,0-4-1.789-4-4s1.789-4,4-4h75.237c2.211,0,4,1.789,4,4 S81.448,271.082,79.237,271.082z" style="fill:#333333;"></path> </g> <g> <path d="M93.838,231.52H4c-2.211,0-4-1.789-4-4s1.789-4,4-4h89.839c2.211,0,4,1.789,4,4 S96.049,231.52,93.838,231.52z" style="fill:#333333;"></path> </g> </g> </g> </g></svg></span><span><strong>Multi-Platform</strong><small>Ecommerce Expertise</small></span></div>
+                        <div class="stat"><span class="stat-icon"><svg xmlns="http://www.w3.org/2000/svg" class="icon" style="vertical-align: middle; fill: currentcolor; overflow: hidden;" version="1.1" viewBox="0 0 1024 1024" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M214.34 564.8H811v170.16H214.34z" fill="#139698"></path><path d="M214.17 780.77h596.66v72.93H214.17z" fill="#9AD6D6"></path><path d="M512.66 264.51m-132.51 0a132.51 132.51 0 1 0 265.02 0 132.51 132.51 0 1 0-265.02 0Z" fill="#139698"></path><path d="M512.66 216.07L345.52 610.84H679.8L512.66 216.07z" fill="#139698"></path></g></svg></span><span><strong>Figma First</strong><small>Design Approval</small></span></div>
+                        <div class="stat"><span class="stat-icon blue"><svg viewBox="0 0 64 64" data-name="Layer 1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --><defs><style> .cls-1 { fill: #e7ecef; } .cls-2 { fill: #8b8c89; } .cls-3 { fill: #bc6c25; } .cls-4 { fill: #a3cef1; } .cls-5 { fill: #dda15e; } .cls-6 { fill: #6096ba; } .cls-7 { fill: #274c77; } </style></defs><path class="cls-5" d="M26.58,39.04l-3,1.29c-1.01,.43-2.15,.43-3.15,0l-3-1.29c-1.47-.63-2.42-2.08-2.42-3.68v-5.36c0-3.31,2.69-6,6-6h2c3.31,0,6,2.69,6,6v5.36c0,1.6-.95,3.05-2.42,3.68Z"></path><path class="cls-7" d="M35.14,45c-1.82-1.85-4.35-3-7.14-3h-3c0,1.66-1.34,3-3,3s-3-1.34-3-3h-3c-5.52,0-10,4.48-10,10v7H28l4-14h3.14Z"></path><path class="cls-5" d="M17,55h2c1.1,0,2,.9,2,2v2h-4v-4h0Z"></path><path class="cls-7" d="M12,31.73c-.29,.17-.64,.27-1,.27-1.1,0-2-.9-2-2s.9-2,2-2c.42,0,.81,.13,1.14,.36"></path><path class="cls-7" d="M32,31.73c.29,.17,.64,.27,1,.27,1.1,0,2-.9,2-2s-.9-2-2-2c-.42,0-.81,.13-1.14,.36"></path><path class="cls-3" d="M19,39.71l1.42,.61c1.01,.44,2.15,.44,3.16,0l1.42-.61v2.29c0,1.66-1.34,3-3,3s-3-1.34-3-3v-2.29Z"></path><polyline class="cls-2" points="28 59 32 45 54 45 50 59"></polyline><path class="cls-7" d="M28.4,27.38h-.01c-.57-.23-1.23-.38-2.06-.38-4.33,0-4.33,4-8.67,4-1.13,0-1.97-.27-2.66-.67v-.33c0-3.31,2.69-6,6-6h2c2.37,0,4.42,1.38,5.39,3.38h.01Z"></path><path class="cls-1" d="M29,34.6v-4.6c0-3.31-2.69-6-6-6h-2c-3.31,0-6,2.69-6,6v4h-2c-.55,0-1-.45-1-1v-3c0-5.52,4.48-10,10-10,2.76,0,5.26,1.12,7.07,2.93s2.93,4.31,2.93,7.07v3.18c0,.48-.34,.89-.8,.98l-2.2,.44Z"></path><path class="cls-4" d="M41,51c.55,0,1,.45,1,1s-.45,1-1,1v-2Z"></path><path class="cls-6" d="M22,36h0c-.11-.54,.24-1.07,.78-1.18l8.22-1.64v-2.86c0-4.79-3.61-8.98-8.38-9.3-5.24-.35-9.62,3.81-9.62,8.98v3h2v2h-2c-1.1,0-2-.9-2-2v-2.68c0-5.72,4.24-10.74,9.94-11.27,6.54-.62,12.06,4.53,12.06,10.95v3.18c0,.95-.67,1.77-1.61,1.96l-8.22,1.64c-.54,.11-1.07-.24-1.18-.78Z"></path><path class="cls-6" d="M22,59h-2v-2c0-.55-.45-1-1-1h-7c-.55,0-1-.45-1-1v-4c0-.27,.11-.52,.29-.71l1.29-1.29c.39-.39,1.02-.39,1.41,0h0c.39,.39,.39,1.02,0,1.41l-1,1v2.59h6c1.66,0,3,1.34,3,3v2Z"></path><rect class="cls-4" height="2" width="50" x="4" y="59"></rect><path class="cls-7" d="M37,10.45l3.07-1.02c.72-.24,1.51-.05,2.05,.48l10.98,10.98c.54,.54,.72,1.33,.48,2.05l-1.02,3.07,4.24,4.24,2.64-4.39c.94-1.57,.7-3.59-.6-4.89L42.03,4.17c-1.3-1.3-3.31-1.55-4.89-.6l-4.39,2.64,4.24,4.24Z"></path><path class="cls-4" d="M33.46,13.98c-.57-.57-.88-1.32-.88-2.12s.31-1.55,.88-2.12l1.41,1.42c-.19,.19-.29,.44-.29,.71s.1,.52,.29,.71l-1.41,1.42Z"></path><path class="cls-4" d="M31.34,16.11c-2.34-2.34-2.34-6.15,0-8.49l1.41,1.41c-1.56,1.56-1.56,4.1,0,5.66l-1.41,1.41Z"></path><path class="cls-4" d="M29.22,18.23c-3.51-3.51-3.51-9.22,0-12.73l1.41,1.41c-2.73,2.73-2.73,7.17,0,9.9l-1.41,1.41Z"></path><path class="cls-4" d="M51.14,30.42c-.77,0-1.54-.29-2.12-.88l1.41-1.42c.39,.39,1.02,.39,1.42,0l1.41,1.42c-.58,.58-1.35,.88-2.12,.88Z"></path><path class="cls-4" d="M51.14,33.42c-1.54,0-3.07-.58-4.24-1.75l1.41-1.41c1.56,1.56,4.1,1.56,5.66,0l1.41,1.41c-1.17,1.17-2.71,1.75-4.24,1.75Z"></path><path class="cls-4" d="M51.14,36.42c-2.3,0-4.61-.88-6.36-2.63l1.41-1.41c2.73,2.73,7.17,2.73,9.9,0l1.41,1.41c-1.75,1.75-4.06,2.63-6.36,2.63Z"></path></g></svg></span><span><strong>Ongoing</strong><small>Support &amp; Updates</small></span></div>
+                    </div>
+                </div>
+                <div class="hero-art" aria-label="Responsive ecommerce storefront preview">
+                    <img src="assets/hero-devices.webp" alt="Laptop and mobile phone showing a responsive ecommerce storefront concept" fetchpriority="high">
+                </div>
+            </div>
+        </section>
+
+        <section class="platform-ribbon" aria-label="Platforms">
+            <div class="container platform-inner">
+                <div class="platform-label">Platforms<br> I Work With</div>
+                <div class="platform-logo"><span class="logo-symbol shopify-symbol"><svg viewBox="-18 0 292 292" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --><path d="M223.774 57.34c-.201-1.46-1.48-2.268-2.537-2.357-1.055-.088-23.383-1.743-23.383-1.743s-15.507-15.395-17.209-17.099c-1.703-1.703-5.029-1.185-6.32-.805-.19.056-3.388 1.043-8.678 2.68-5.18-14.906-14.322-28.604-30.405-28.604-.444 0-.901.018-1.358.044C129.31 3.407 123.644.779 118.75.779c-37.465 0-55.364 46.835-60.976 70.635-14.558 4.511-24.9 7.718-26.221 8.133-8.126 2.549-8.383 2.805-9.45 10.462C21.3 95.806.038 260.235.038 260.235l165.678 31.042 89.77-19.42S223.973 58.8 223.775 57.34zM156.49 40.848l-14.019 4.339c.005-.988.01-1.96.01-3.023 0-9.264-1.286-16.723-3.349-22.636 8.287 1.04 13.806 10.469 17.358 21.32zm-27.638-19.483c2.304 5.773 3.802 14.058 3.802 25.238 0 .572-.005 1.095-.01 1.624-9.117 2.824-19.024 5.89-28.953 8.966 5.575-21.516 16.025-31.908 25.161-35.828zm-11.131-10.537c1.617 0 3.246.549 4.805 1.622-12.007 5.65-24.877 19.88-30.312 48.297l-22.886 7.088C75.694 46.16 90.81 10.828 117.72 10.828z" fill="#95BF46"></path><path d="M221.237 54.983c-1.055-.088-23.383-1.743-23.383-1.743s-15.507-15.395-17.209-17.099c-.637-.634-1.496-.959-2.394-1.099l-12.527 256.233 89.762-19.418S223.972 58.8 223.774 57.34c-.201-1.46-1.48-2.268-2.537-2.357" fill="#5E8E3E"></path><path d="M135.242 104.585l-11.069 32.926s-9.698-5.176-21.586-5.176c-17.428 0-18.305 10.937-18.305 13.693 0 15.038 39.2 20.8 39.2 56.024 0 27.713-17.577 45.558-41.277 45.558-28.44 0-42.984-17.7-42.984-17.7l7.615-25.16s14.95 12.835 27.565 12.835c8.243 0 11.596-6.49 11.596-11.232 0-19.616-32.16-20.491-32.16-52.724 0-27.129 19.472-53.382 58.778-53.382 15.145 0 22.627 4.338 22.627 4.338" fill="#FFF"></path></g></svg></span><span>Shopify<small>Store Design &amp; Development</small></span></div>
+                <div class="platform-logo"><span class="logo-symbol neto-symbol"><svg style="width: 100%; height: auto;" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="550px" height="248px" viewBox="0 0 550 248" version="1.1">
+    <title>Group</title>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g style="fill: #03b6fc;" id="Group" transform="translate(0.6973, 0.459)" fill="#000000" fill-rule="nonzero">
+            <path d="M116.9,48.9844962 C129.4,62.7844962 133.2,81.5844962 133.2,99.8844962 L133.2,180.384496 C133.2,182.584496 131.4,184.384496 129.2,184.384496 L102.5,184.384496 C100.3,184.384496 98.5,182.584496 98.5,180.384496 L98.5,105.484496 C98.5,95.2844962 97.2,82.0844962 90.8,73.7844962 C85.2,66.3844962 76.4,64.2844962 67.6,64.2844962 C58.8,64.2844962 48.7,67.0844962 42.9,75.5844962 C35.8,86.0844962 34.7,104.284496 34.7,116.684496 L34.7,180.384496 C34.7,182.584496 32.9,184.384496 30.7,184.384496 L4,184.384496 C1.8,184.384496 0,182.584496 0,180.384496 L0,45.5844962 C0,43.8844962 1.1,42.2844962 2.8,41.7844962 L28.3,33.6844962 C30.8,32.8844962 33.5,34.8844962 33.5,37.4844962 L33.5,43.4844962 C37.2,40.3844962 41.2,37.6844962 45.6,35.6844962 C53.2,32.1844962 61.5,30.6844962 69.9,30.6844962 C87.7,30.6844962 104.6,35.3844962 117,48.8844962 M542.4,77.4844962 C538.3,68.1844962 532.5,59.6844962 525.5,52.6844962 C518.4,45.6844962 510.1,39.8844962 500.9,35.6844962 C494.6,32.7844962 487.9,30.9844962 481,29.9844962 L480.8,29.9844962 C480.8,29.8844962 480.5,29.8844962 480.5,29.8844962 C477.4,29.5844962 474.3,29.2844962 470.8,29.2844962 L470.6,29.2844962 C459.6,29.7844962 449.1,32.0844962 439.5,36.1844962 C430,40.3844962 421.5,45.9844962 414.6,52.9844962 C407.6,59.9844962 402.1,68.2844962 398,77.6844962 C394,86.9844962 391.9,97.2844962 391.9,107.984496 C391.9,118.684496 394,129.684496 398.1,139.084496 C402.1,148.584496 407.9,156.884496 415,163.784496 C422.1,170.684496 430.4,176.084496 439.9,180.084496 C448.1,183.384496 456.9,185.384496 466.7,185.884496 L470.3,185.884496 C481.2,185.884496 491.6,183.784496 501.1,179.684496 C510.5,175.684496 518.8,169.984496 526,162.884496 C533,155.884496 538.5,147.584496 542.6,138.184496 C546.7,128.884496 548.8,118.684496 548.8,108.084496 C548.8,97.4844962 546.6,86.9844962 542.5,77.3844962 M511.3,124.984496 C510,128.084496 508.3,130.984496 506.4,133.784496 C505,135.784496 503.4,137.484496 501.8,139.184496 C497.8,143.184496 492.9,146.484496 487.5,148.784496 C482.1,151.084496 476.3,152.284496 470.2,152.284496 C464.1,152.284496 458.3,151.084496 453.1,148.784496 C447.8,146.484496 443,143.284496 438.9,139.184496 C434.9,135.184496 431.7,130.384496 429.4,124.984496 C427.1,119.684496 425.9,113.984496 425.9,107.884496 C425.9,101.784496 427.1,96.0844962 429.4,90.5844962 C431.7,85.1844962 434.9,80.3844962 438.9,76.3844962 C442.9,72.3844962 447.8,69.0844962 453.1,66.7844962 C457.4,64.9844962 462.1,63.7844962 466.9,63.4844962 L467.1,63.4844962 C467.8,63.4844962 469.3,63.3844962 470.2,63.3844962 C476.3,63.3844962 482.1,64.5844962 487.5,66.8844962 C492.9,69.1844962 497.7,72.3844962 501.8,76.3844962 C505.8,80.3844962 509,85.1844962 511.3,90.5844962 C513.6,95.9844962 514.8,101.784496 514.8,107.884496 C514.8,113.984496 513.7,119.884496 511.3,125.084496 M385.8,37.0844962 L365.1,37.0844962 L365.1,3.98449619 C365.1,1.28449619 362.5,-0.615503811 359.9,0.184496189 L333.4,8.38449619 C331.7,8.98449619 330.6,10.4844962 330.6,12.1844962 L330.6,37.1844962 L309.7,37.1844962 C307.5,37.1844962 305.7,38.9844962 305.7,41.1844962 L305.7,65.7844962 C305.7,67.9844962 307.5,69.7844962 309.7,69.7844962 L330.6,69.7844962 L330.6,180.284496 C330.6,182.484496 332.4,184.284496 334.6,184.284496 L361.1,184.284496 C363.3,184.284496 365.1,182.484496 365.1,180.284496 L365.1,69.7844962 L385.8,69.7844962 C388,69.7844962 389.8,67.9844962 389.8,65.7844962 L389.8,41.1844962 C389.7,38.9844962 387.8,37.1844962 385.7,37.1844962 M190.6,137.784496 L191.4,138.684496 C195.2,142.884496 199.3,146.284496 204.1,148.684496 C209.4,151.584496 215.1,153.284496 221.5,153.784496 C227.7,154.384496 233.8,153.684496 239.6,151.784496 C245.4,149.984496 250.6,147.084496 255.1,143.284496 C259.6,139.584496 263.2,135.084496 265.9,129.984496 C267.2,127.784496 269.9,126.884496 272.2,127.784496 L293,136.084496 C295.9,137.284496 297.1,140.684496 295.6,143.484496 C290.8,152.684496 284.1,160.984496 276.3,167.684496 L276.2,167.684496 C268.5,174.284496 259.6,179.184496 249.9,182.484496 C240,185.684496 229.4,186.884496 218.5,185.784496 L214.8,185.484496 C205.1,184.184496 196.6,181.584496 188.6,177.284496 C179.6,172.584496 171.7,166.284496 165.2,158.784496 C158.6,151.184496 153.7,142.284496 150.5,132.584496 C147.3,122.784496 146.1,112.084496 147,100.884496 C147.9,90.0844962 150.9,79.9844962 155.7,71.0844962 C160.5,62.0844962 166.9,54.2844962 174.5,47.8844962 C182.1,41.5844962 191,36.6844962 201,33.3844962 C210.9,30.0844962 221.6,28.6844962 232.6,29.1844962 C236.2,29.4844962 239.3,29.9844962 242.4,30.6844962 L242.9,30.6844962 C249.7,32.2844962 256.1,34.8844962 262.2,38.2844962 C267,40.9844962 271.6,44.2844962 276,47.9844962 C276.8,48.6844962 277.6,49.3844962 278.4,50.0844962 L280.7,52.2844962 C283.3,54.9844962 285.4,57.0844962 287.1,59.4844962 C290.9,64.2844962 293.8,69.1844962 297,76.6844962 C300.8,85.3844962 296.4,95.4844962 287.4,98.3844962 C280.4,100.684496 273.5,102.984496 266.5,105.184496 C258.3,107.884496 250.2,110.484496 242,113.184496 C234.9,115.484496 227.8,117.784496 220.7,120.084496 C216.9,121.384496 213.1,122.484496 209.4,123.784496 L208.9,123.784496 C201.2,126.484496 196,115.984496 202.8,111.284496 L257.1,74.9844962 L256.2,74.0844962 C255.5,73.3844962 255.2,72.8844962 254.7,72.5844962 C253,71.1844962 251.1,69.8844962 249.3,68.8844962 L248.5,68.3844962 C248.2,68.1844962 247.7,67.7844962 247.2,67.5844962 L246.4,67.0844962 C241.1,64.1844962 235.2,62.4844962 228.9,61.8844962 C228,61.7844962 226.5,61.7844962 225.8,61.6844962 C220.5,61.5844962 215.6,62.2844962 211,63.7844962 C205.2,65.5844962 200.1,68.4844962 195.6,72.2844962 C191.1,76.0844962 187.3,80.6844962 184.4,85.9844962 C181.5,91.3844962 179.8,97.2844962 179.2,103.484496 L179.2,105.484496 C179.2,114.384496 180.8,122.084496 183.5,127.084496 C186.1,132.084496 191,139.384496 195.9,142.984496" id="Shape"/>
+            <path d="M298,228.384496 C298,233.584496 293.8,237.684496 288.4,237.684496 L274.3,237.684496 L274.3,204.784496 L287.5,204.784496 C292.7,204.784496 296.6,208.684496 296.6,213.784496 C296.6,218.884496 295.2,219.184496 293,220.684496 C296,222.084496 298,224.784496 298,228.384496 M278.7,208.884496 L278.7,218.984496 L287.5,218.984496 C290.2,218.984496 292.4,216.784496 292.4,213.984496 C292.4,211.184496 290.2,208.984496 287.5,208.984496 L278.7,208.984496 L278.7,208.884496 Z M293.6,228.284496 C293.6,225.284496 291.2,222.884496 288.4,222.884496 L278.7,222.884496 L278.7,233.584496 L288.4,233.584496 C291.4,233.584496 293.6,231.184496 293.6,228.284496" id="Shape"/>
+            <path d="M322.7,214.284496 L313.1,239.184496 C311.1,244.384496 307.5,247.484496 302.7,247.084496 L302.7,243.284496 C305.8,243.484496 307.9,241.584496 309,238.584496 L309.5,237.684496 L299.3,214.284496 L303.7,214.284496 L311.7,232.684496 L318.4,214.284496 L322.6,214.284496 L322.6,214.484496 L322.7,214.284496 Z" id="Path"/>
+            <polygon id="Path" points="369 237.684496 364.7 237.684496 364.7 212.084496 354 229.984496 353.4 229.984496 342.7 212.184496 342.7 237.884496 338.3 237.884496 338.3 204.984496 343.2 204.984496 353.7 222.284496 364.1 204.984496 369 204.984496"/>
+            <path d="M398.9,214.284496 L398.9,237.684496 L394.8,237.684496 L394.8,233.584496 C392.9,236.384496 389.9,238.284496 386,238.284496 C379.6,238.284496 374.1,232.984496 374.1,225.984496 C374.1,218.984496 379.4,213.684496 386,213.684496 C392.6,213.684496 392.9,215.384496 394.8,218.384496 L394.8,214.284496 L398.9,214.284496 L398.9,214.084496 L398.9,214.284496 Z M394.8,226.084496 C394.8,221.384496 391.2,217.784496 386.5,217.784496 C381.8,217.784496 378.2,221.384496 378.2,226.084496 C378.2,230.784496 381.8,234.384496 386.5,234.384496 C391.2,234.384496 394.8,230.784496 394.8,226.084496" id="Shape"/>
+            <path d="M416.5,213.784496 L416.5,217.984496 C413,217.784496 409.1,219.584496 409.1,225.184496 L409.1,237.584496 L405,237.584496 L405,214.184496 L409.1,214.184496 L409.1,218.084496 C410.7,214.784496 413.7,213.684496 416.5,213.684496" id="Path"/>
+            <path d="M417.9,226.084496 C417.9,219.184496 423.4,213.784496 430.1,213.784496 C436.8,213.784496 442.5,219.184496 442.5,226.084496 C442.5,232.984496 437,238.384496 430.1,238.384496 C423.2,238.384496 417.9,233.084496 417.9,226.084496 M438.6,226.084496 C438.6,221.384496 435,217.784496 430.3,217.784496 C425.6,217.784496 422,221.384496 422,226.084496 C422,230.784496 425.6,234.384496 430.3,234.384496 C435,234.384496 438.6,230.784496 438.6,226.084496" id="Shape"/>
+            <path d="M472.2,226.084496 C472.2,232.984496 466.9,238.384496 460.3,238.384496 C453.7,238.384496 453.4,236.684496 451.5,233.684496 L451.5,247.084496 L447.4,247.084496 L447.4,214.184496 L451.5,214.184496 L451.5,218.284496 C453.4,215.484496 456.4,213.584496 460.3,213.584496 C466.9,213.784496 472.2,219.084496 472.2,226.184496 M468.1,226.184496 C468.1,221.484496 464.5,217.884496 459.8,217.884496 C455.1,217.884496 451.5,221.484496 451.5,226.184496 C451.5,230.884496 455.1,234.484496 459.8,234.484496 C464.5,234.484496 468.1,230.884496 468.1,226.184496" id="Shape"/>
+            <path d="M475.8,226.084496 C475.8,219.184496 481.3,213.784496 488,213.784496 C494.7,213.784496 500.4,219.184496 500.4,226.084496 C500.4,232.984496 494.9,238.384496 488,238.384496 C481.1,238.384496 475.8,233.084496 475.8,226.084496 M496.4,226.084496 C496.4,221.384496 492.8,217.784496 488.1,217.784496 C483.4,217.784496 479.8,221.384496 479.8,226.084496 C479.8,230.784496 483.4,234.384496 488.1,234.384496 C492.8,234.384496 496.4,230.784496 496.4,226.084496" id="Shape"/>
+            <path d="M521.5,231.184496 C521.5,235.584496 517.7,238.284496 512.7,238.284496 C507.7,238.284496 504.7,236.084496 503.4,232.784496 L506.9,230.784496 C507.7,232.984496 509.9,234.384496 512.7,234.384496 C515.5,234.384496 517.4,233.484496 517.4,231.284496 C517.4,226.284496 504.2,229.084496 504.2,220.584496 C504.2,212.084496 507.8,213.684496 512.5,213.684496 C517.2,213.684496 519.4,215.584496 521,218.584496 L517.5,220.484496 C516.6,218.484496 514.5,217.484496 512.5,217.484496 C510.5,217.484496 508.3,218.584496 508.3,220.584496 C508.3,225.584496 521.5,222.584496 521.5,231.284496" id="Path"/>
+            <path d="M531.9,218.184496 L531.9,230.884496 C531.9,234.484496 533.9,234.184496 538.2,233.984496 L538.2,237.584496 C531.1,238.484496 527.8,236.684496 527.8,230.784496 L527.8,218.084496 L523.1,218.084496 L523.1,214.184496 L527.8,214.184496 L527.8,208.784496 L531.9,207.484496 L531.9,214.084496 L538.2,214.084496 L538.2,217.984496 L531.9,217.984496 L531.9,218.184496 Z" id="Path"/>
+        </g>
+    </g> 
+</svg></span><span>Neto / Maropost<small>Development &amp; Customisation</small></span></div>
+                <div class="platform-logo"><span class="logo-symbol wp-symbol"><svg style="width: 100%; height: auto;" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" xml:space="preserve" height="500" width="500" version="1.0" viewBox="0 0 5.5555557 5.5555555">
+	<g transform="matrix(1.0755 0 0 1.0755 -3.5103 -1.6684)">
+		<path fill="#fff" d="m5.8465 1.9131c0.57932 0 1.1068 0.222 1.5022 0.58547-0.1938-0.0052-0.3872 0.11-0.3952 0.3738-0.0163 0.5333 0.6377 0.6469 0.2853 1.7196l-0.2915 0.8873-0.7939-2.3386c-0.0123-0.0362 0.002-0.0568 0.0465-0.0568h0.22445c0.011665 0 0.021201-0.00996 0.021201-0.022158v-0.13294c0-0.012193-0.00956-0.022657-0.021201-0.022153-0.42505 0.018587-0.8476 0.018713-1.2676 0-0.0117-0.0005-0.0212 0.01-0.0212 0.0222v0.13294c0 0.012185 0.00954 0.022158 0.021201 0.022158h0.22568c0.050201 0 0.064256 0.016728 0.076091 0.049087l0.3262 0.8921-0.4907 1.4817-0.8066-2.3758c-0.01-0.0298 0.0021-0.0471 0.0308-0.0471h0.25715c0.011661 0 0.021197-0.00996 0.021197-0.022158v-0.13294c0-0.012193-0.00957-0.022764-0.021197-0.022153-0.2698 0.014331-0.54063 0.017213-0.79291 0.019803 0.39589-0.60984 1.0828-1.0134 1.8639-1.0134l-0.0000029-0.0000062zm1.9532 1.1633c0.17065 0.31441 0.26755 0.67464 0.26755 1.0574 0 0.84005-0.46675 1.5712-1.1549 1.9486l0.6926-1.9617c0.1073-0.3036 0.2069-0.7139 0.1947-1.0443h-0.000004zm-1.2097 3.1504c-0.2325 0.0827-0.4827 0.1278-0.7435 0.1278-0.2247 0-0.4415-0.0335-0.6459-0.0955l0.68415-1.9606 0.70524 1.9284v-1e-7zm-1.6938-0.0854c-0.75101-0.35617-1.2705-1.1213-1.2705-2.0075 0-0.32852 0.071465-0.64038 0.19955-0.92096l1.071 2.9285 0.000003-0.000003zm0.95023-4.4367c1.3413 0 2.4291 1.0878 2.4291 2.4291s-1.0878 2.4291-2.4291 2.4291-2.4291-1.0878-2.4291-2.4291 1.0878-2.4291 2.4291-2.4291zm0-0.15354c1.4261 0 2.5827 1.1566 2.5827 2.5827s-1.1566 2.5827-2.5827 2.5827-2.5827-1.1566-2.5827-2.5827 1.1566-2.5827 2.5827-2.5827z"/>
+	</g>
+</svg></span><span>WordPress<small>Websites &amp; WooCommerce</small></span></div>
+                <div class="platform-logo"><span class="logo-symbol big-symbol"><svg style="background: #fff;" fill="#000000" viewBox="0 0 24 24" role="img" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --><path d="M12.645 13.663h3.027c.861 0 1.406-.474 1.406-1.235 0-.717-.545-1.234-1.406-1.234h-3.027c-.1 0-.187.086-.187.172v2.125c.015.1.086.172.187.172zm0 4.896h3.128c.961 0 1.535-.488 1.535-1.35 0-.746-.545-1.35-1.535-1.35h-3.128c-.1 0-.187.087-.187.173v2.34c.015.115.086.187.187.187zM23.72.053l-8.953 8.93h1.464c2.281 0 3.63 1.435 3.63 3 0 1.235-.832 2.14-1.722 2.541-.143.058-.143.259.014.316 1.033.402 1.765 1.48 1.765 2.742 0 1.78-1.19 3.202-3.5 3.202h-6.342c-.1 0-.187-.086-.187-.172V13.85L.062 23.64c-.13.13-.043.359.143.359h23.631a.16.16 0 0 0 .158-.158V.182c.043-.158-.158-.244-.273-.13z"></path></g></svg></span><span>BigCommerce<small>Store Setup &amp; Customisation</small></span></div>
+            </div>
+        </section>
+
+        <section class="section services-section" id="services">
+            <div class="container">
+                <div class="section-heading"><span class="section-kicker">Our Services</span>
+                    <h2>Complete Ecommerce &amp; Web Development Services</h2>
+                    <p>From design to deployment, I provide everything you need to build, customise and grow your online business.</p>
+                </div>
+                <div class="service-grid">
+                    <article class="service-card">
+                        <div class="service-icon green"><svg viewBox="-18 0 292 292" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --><path d="M223.774 57.34c-.201-1.46-1.48-2.268-2.537-2.357-1.055-.088-23.383-1.743-23.383-1.743s-15.507-15.395-17.209-17.099c-1.703-1.703-5.029-1.185-6.32-.805-.19.056-3.388 1.043-8.678 2.68-5.18-14.906-14.322-28.604-30.405-28.604-.444 0-.901.018-1.358.044C129.31 3.407 123.644.779 118.75.779c-37.465 0-55.364 46.835-60.976 70.635-14.558 4.511-24.9 7.718-26.221 8.133-8.126 2.549-8.383 2.805-9.45 10.462C21.3 95.806.038 260.235.038 260.235l165.678 31.042 89.77-19.42S223.973 58.8 223.775 57.34zM156.49 40.848l-14.019 4.339c.005-.988.01-1.96.01-3.023 0-9.264-1.286-16.723-3.349-22.636 8.287 1.04 13.806 10.469 17.358 21.32zm-27.638-19.483c2.304 5.773 3.802 14.058 3.802 25.238 0 .572-.005 1.095-.01 1.624-9.117 2.824-19.024 5.89-28.953 8.966 5.575-21.516 16.025-31.908 25.161-35.828zm-11.131-10.537c1.617 0 3.246.549 4.805 1.622-12.007 5.65-24.877 19.88-30.312 48.297l-22.886 7.088C75.694 46.16 90.81 10.828 117.72 10.828z" fill="#95BF46"></path><path d="M221.237 54.983c-1.055-.088-23.383-1.743-23.383-1.743s-15.507-15.395-17.209-17.099c-.637-.634-1.496-.959-2.394-1.099l-12.527 256.233 89.762-19.418S223.972 58.8 223.774 57.34c-.201-1.46-1.48-2.268-2.537-2.357" fill="#5E8E3E"></path><path d="M135.242 104.585l-11.069 32.926s-9.698-5.176-21.586-5.176c-17.428 0-18.305 10.937-18.305 13.693 0 15.038 39.2 20.8 39.2 56.024 0 27.713-17.577 45.558-41.277 45.558-28.44 0-42.984-17.7-42.984-17.7l7.615-25.16s14.95 12.835 27.565 12.835c8.243 0 11.596-6.49 11.596-11.232 0-19.616-32.16-20.491-32.16-52.724 0-27.129 19.472-53.382 58.778-53.382 15.145 0 22.627 4.338 22.627 4.338" fill="#FFF"></path></g></svg></div>
+                        <div>
+                            <h3>Shopify Development</h3>
+                            <p>Complete store setup, theme customisation, custom sections, app integrations and performance optimisation.</p><a href="#contact">Learn More →</a></div>
+                    </article>
+                    <article class="service-card">
+                        <div class="service-icon blue"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 226 105" fill="none">
+<path d="M50.1065 22.4351C55.0337 27.9104 56.5316 35.3696 56.5316 42.6303V74.5696C56.5316 75.4424 55.8221 76.1566 54.9549 76.1566H44.4303C43.5631 76.1566 42.8536 75.4424 42.8536 74.5696V44.8521C42.8536 40.8052 42.3411 35.5679 39.8184 32.2748C37.611 29.3388 34.1422 28.5056 30.6734 28.5056C27.2046 28.5056 23.2234 29.6165 20.9372 32.989C18.1385 37.155 17.7049 44.376 17.7049 49.2959V74.5696C17.7049 75.4424 16.9954 76.1566 16.1282 76.1566H5.60357C4.73638 76.1566 4.02686 75.4424 4.02686 74.5696V21.0862C4.02686 20.4117 4.46045 19.7768 5.13056 19.5785L15.1821 16.3647C16.1676 16.0473 17.2319 16.8408 17.2319 17.8724V20.253C18.6903 19.023 20.2671 17.9517 22.0015 17.1582C24.9972 15.7696 28.2689 15.1744 31.58 15.1744C38.5964 15.1744 45.2581 17.0392 50.1459 22.3955M217.83 33.7428C216.214 30.053 213.928 26.6805 211.168 23.9032C208.37 21.1258 205.098 18.8246 201.472 17.1582C198.988 16.0076 196.347 15.2934 193.627 14.8967H193.548C193.548 14.857 193.43 14.857 193.43 14.857C192.208 14.738 190.986 14.6189 189.607 14.6189H189.528C185.192 14.8173 181.053 15.7299 177.269 17.3566C173.524 19.023 170.174 21.2449 167.454 24.0222C164.695 26.7995 162.527 30.0926 160.91 33.8222C159.334 37.5121 158.506 41.5987 158.506 45.844C158.506 50.0894 159.334 54.4538 160.95 58.1833C162.527 61.9526 164.813 65.2457 167.611 67.9833C170.41 70.721 173.682 72.8635 177.427 74.4505C180.659 75.7598 184.128 76.5534 187.991 76.7517H189.41C193.706 76.7517 197.806 75.9185 201.55 74.2918C205.256 72.7048 208.527 70.4432 211.365 67.6262C214.125 64.8489 216.293 61.5558 217.909 57.8262C219.525 54.1364 220.353 50.0894 220.353 45.8837C220.353 41.6781 219.486 37.5121 217.869 33.7032M205.571 52.589C205.059 53.8189 204.388 54.9696 203.639 56.0805C203.088 56.874 202.457 57.5485 201.826 58.223C200.25 59.81 198.318 61.1194 196.19 62.0319C194.061 62.9445 191.775 63.4206 189.37 63.4206C186.966 63.4206 184.679 62.9445 182.63 62.0319C180.541 61.1194 178.649 59.8497 177.032 58.223C175.456 56.636 174.194 54.7315 173.288 52.589C172.381 50.4862 171.908 48.2246 171.908 45.8044C171.908 43.3841 172.381 41.1226 173.288 38.9404C174.194 36.7979 175.456 34.8934 177.032 33.3064C178.609 31.7194 180.541 30.41 182.63 29.4975C184.325 28.7833 186.177 28.3072 188.069 28.1882H188.148C188.424 28.1882 189.015 28.1485 189.37 28.1485C191.775 28.1485 194.061 28.6246 196.19 29.5372C198.318 30.4497 200.21 31.7194 201.826 33.3064C203.403 34.8934 204.664 36.7979 205.571 38.9404C206.478 41.0829 206.951 43.3841 206.951 45.8044C206.951 48.2246 206.517 50.5655 205.571 52.6287M156.101 17.7137H147.942V4.58089C147.942 3.50964 146.917 2.75579 145.892 3.0732L135.446 6.32664C134.776 6.5647 134.343 7.15984 134.343 7.83433V17.7534H126.104C125.237 17.7534 124.528 18.4675 124.528 19.3404V29.1007C124.528 29.9736 125.237 30.6878 126.104 30.6878H134.343V74.5299C134.343 75.4028 135.052 76.1169 135.919 76.1169H146.365C147.232 76.1169 147.942 75.4028 147.942 74.5299V30.6878H156.101C156.969 30.6878 157.678 29.9736 157.678 29.1007V19.3404C157.639 18.4675 156.89 17.7534 156.062 17.7534M79.1575 57.6675L79.4729 58.0246C80.9707 59.691 82.5869 61.04 84.479 61.9922C86.5681 63.1428 88.8149 63.8173 91.3377 64.0157C93.7816 64.2538 96.1861 63.976 98.4723 63.2222C100.759 62.508 102.808 61.3574 104.582 59.8497C106.356 58.3817 107.775 56.5963 108.839 54.5728C109.352 53.6999 110.416 53.3428 111.323 53.6999L119.522 56.993C120.665 57.4692 121.138 58.8181 120.546 59.9291C118.654 63.5793 116.013 66.8724 112.939 69.5307H112.899C109.864 72.1493 106.356 74.0934 102.532 75.4028C98.63 76.6724 94.4517 77.1485 90.1551 76.7121L88.6967 76.593C84.8731 76.0772 81.5226 75.0457 78.3692 73.3396C74.8215 71.4748 71.7075 68.9752 69.1454 65.9995C66.5438 62.9841 64.6123 59.453 63.3509 55.6044C62.0895 51.7161 61.6165 47.4708 61.9713 43.027C62.326 38.742 63.5086 34.7347 65.4006 31.2036C67.2927 27.6327 69.8155 24.538 72.8112 21.9987C75.807 19.4991 79.3152 17.555 83.257 16.2457C87.1594 14.9364 91.3771 14.3809 95.7131 14.5793C97.1321 14.6983 98.3541 14.8967 99.576 15.1744H99.7731C102.454 15.8092 104.976 16.8408 107.381 18.1898C109.273 19.2611 111.086 20.5704 112.82 22.0384C113.136 22.3161 113.451 22.5938 113.767 22.8716L114.673 23.7445C115.698 24.8157 116.526 25.6489 117.196 26.6011C118.694 28.5056 119.837 30.4497 121.098 33.4254C122.596 36.8772 120.862 40.8845 117.314 42.0351C114.555 42.9477 111.835 43.8602 109.076 44.7331C105.843 45.8044 102.651 46.836 99.4184 47.9072C96.6197 48.8198 93.821 49.7323 91.0223 50.6449C89.5245 51.1606 88.0266 51.5971 86.5681 52.1129H86.371C83.3358 53.1841 81.2861 49.0181 83.9665 47.1534L105.37 32.7509L105.016 32.3938C104.74 32.1161 104.622 31.9177 104.424 31.7987C103.754 31.2432 103.005 30.7275 102.296 30.3307L101.981 30.1323C101.862 30.053 101.665 29.8943 101.468 29.8149L101.153 29.6165C99.0636 28.4659 96.7379 27.7914 94.2546 27.5534C93.8998 27.5137 93.3086 27.5137 93.0327 27.474C90.9435 27.4343 89.012 27.7121 87.1988 28.3072C84.9125 29.0214 82.9022 30.172 81.1284 31.6797C79.3546 33.1874 77.8567 35.0125 76.7136 37.1153C75.5705 39.2578 74.9004 41.5987 74.6639 44.0586V44.8521C74.6639 48.3833 75.2946 51.4384 76.3588 53.4222C77.3837 55.406 79.3152 58.3023 81.2467 59.7307" fill="#03B6FB"/>
+<path d="M13.3118 93.614C13.3118 95.6772 11.6562 97.3039 9.52766 97.3039H3.96973V84.2505H9.1729C11.2226 84.2505 12.7599 85.7979 12.7599 87.8213C12.7599 89.8448 12.2081 89.9638 11.3409 90.559C12.5234 91.1145 13.3118 92.1857 13.3118 93.614ZM5.70413 85.8772V89.8845H9.1729C10.2372 89.8845 11.1044 89.0116 11.1044 87.9007C11.1044 86.7898 10.2372 85.9169 9.1729 85.9169H5.70413V85.8772ZM11.5774 93.5744C11.5774 92.3841 10.6314 91.4319 9.52766 91.4319H5.70413V95.6772H9.52766C10.7102 95.6772 11.5774 94.725 11.5774 93.5744Z" fill="#03B6FB"/>
+<path d="M23.0475 88.0195L19.2634 97.8989C18.4751 99.962 17.056 101.192 15.164 101.033V99.5256C16.3859 99.605 17.2137 98.8511 17.6473 97.6608L17.8444 97.3037L13.8237 88.0195H15.5581L18.7116 95.3199L21.3526 88.0195H23.0081V88.0989L23.0475 88.0195Z" fill="#03B6FB"/>
+<path d="M41.2986 97.3042H39.6036V87.1471L35.3859 94.2491H35.1494L30.9317 87.1868V97.3835H29.1973V84.3301H31.1288L35.2676 91.194L39.3671 84.3301H41.2986V97.3042Z" fill="#03B6FB"/>
+<path d="M53.0842 88.0198V97.304H51.4681V95.6773C50.7192 96.7882 49.5366 97.5421 47.9993 97.5421C45.4766 97.5421 43.3086 95.4392 43.3086 92.6619C43.3086 89.8846 45.3977 87.7817 47.9993 87.7817C50.6009 87.7817 50.7192 88.4562 51.4681 89.6465V88.0198H53.0842ZM51.4681 92.7016C51.4681 90.8368 50.0491 89.4085 48.1964 89.4085C46.3438 89.4085 44.9247 90.8368 44.9247 92.7016C44.9247 94.5664 46.3438 95.9947 48.1964 95.9947C50.0491 95.9947 51.4681 94.5664 51.4681 92.7016Z" fill="#03B6FB"/>
+<path d="M60.0218 87.8214V89.4878C58.6422 89.4085 57.1049 90.1226 57.1049 92.3445V97.2643H55.4888V87.9801H57.1049V89.5275C57.7356 88.2182 58.9181 87.7817 60.0218 87.7817" fill="#03B6FB"/>
+<path d="M60.5737 92.7015C60.5737 89.9638 62.7417 87.8213 65.3827 87.8213C68.0237 87.8213 70.2706 89.9638 70.2706 92.7015C70.2706 95.4391 68.1026 97.5816 65.3827 97.5816C62.6629 97.5816 60.5737 95.4788 60.5737 92.7015ZM68.7333 92.7015C68.7333 90.8367 67.3142 89.4083 65.4616 89.4083C63.6089 89.4083 62.1899 90.8367 62.1899 92.7015C62.1899 94.5662 63.6089 95.9946 65.4616 95.9946C67.3142 95.9946 68.7333 94.5662 68.7333 92.7015Z" fill="#03B6FB"/>
+<path d="M81.9773 92.7017C81.9773 95.4394 79.8882 97.5819 77.2866 97.5819C74.685 97.5819 74.5667 96.9074 73.8178 95.7171V101.034H72.2017V87.9802H73.8178V89.607C74.5667 88.496 75.7493 87.7422 77.2866 87.7422C79.8882 87.8215 81.9773 89.9244 81.9773 92.7414M80.3612 92.7414C80.3612 90.8766 78.9421 89.4483 77.0895 89.4483C75.2368 89.4483 73.8178 90.8766 73.8178 92.7414C73.8178 94.6062 75.2368 96.0345 77.0895 96.0345C78.9421 96.0345 80.3612 94.6062 80.3612 92.7414Z" fill="#03B6FB"/>
+<path d="M83.397 92.7015C83.397 89.9638 85.565 87.8213 88.206 87.8213C90.847 87.8213 93.0938 89.9638 93.0938 92.7015C93.0938 95.4391 90.9258 97.5816 88.206 97.5816C85.4861 97.5816 83.397 95.4788 83.397 92.7015ZM91.5171 92.7015C91.5171 90.8367 90.098 89.4083 88.2454 89.4083C86.3927 89.4083 84.9737 90.8367 84.9737 92.7015C84.9737 94.5662 86.3927 95.9946 88.2454 95.9946C90.098 95.9946 91.5171 94.5662 91.5171 92.7015Z" fill="#03B6FB"/>
+<path d="M101.411 94.7252C101.411 96.4709 99.9131 97.5422 97.9422 97.5422C95.9713 97.5422 94.7888 96.6693 94.2764 95.36L95.656 94.5665C95.9713 95.4394 96.8385 95.9948 97.9422 95.9948C99.046 95.9948 99.7949 95.6377 99.7949 94.7649C99.7949 92.7811 94.5917 93.892 94.5917 90.5195C94.5917 87.147 96.0108 87.7819 97.8634 87.7819C99.7161 87.7819 100.583 88.5357 101.214 89.726L99.8343 90.4798C99.4795 89.6863 98.6518 89.2896 97.8634 89.2896C97.075 89.2896 96.2078 89.726 96.2078 90.5195C96.2078 92.5033 101.411 91.313 101.411 94.7649" fill="#03B6FB"/>
+<path d="M105.51 89.5671V94.606C105.51 96.0343 106.298 95.9153 107.993 95.8359V97.2643C105.194 97.6214 103.894 96.9072 103.894 94.5663V89.5274H102.041V87.9801H103.894V85.8376L105.51 85.3218V87.9404H107.993V89.4878H105.51V89.5671Z" fill="#03B6FB"/>
+<path d="M121.198 90.7514V92.1577H115.47V90.7514H121.198ZM133.159 98H129.119V84.9091H133.338C134.608 84.9091 135.694 85.1712 136.598 85.6953C137.501 86.2152 138.193 86.9631 138.675 87.9389C139.157 88.9105 139.397 90.0739 139.397 91.429C139.397 92.7926 139.154 93.9666 138.669 94.951C138.183 95.9311 137.475 96.6854 136.546 97.2138C135.617 97.7379 134.488 98 133.159 98ZM130.704 96.5938H133.056C134.139 96.5938 135.036 96.3849 135.747 95.9673C136.459 95.5497 136.99 94.9553 137.339 94.1839C137.689 93.4126 137.863 92.4943 137.863 91.429C137.863 90.3722 137.691 89.4624 137.345 88.6996C137 87.9325 136.485 87.3445 135.799 86.9354C135.113 86.522 134.258 86.3153 133.235 86.3153H130.704V96.5938ZM145.968 98.2045C145.022 98.2045 144.206 97.9957 143.52 97.5781C142.838 97.1562 142.312 96.5682 141.941 95.8139C141.575 95.0554 141.392 94.1733 141.392 93.1676C141.392 92.1619 141.575 91.2756 141.941 90.5085C142.312 89.7372 142.828 89.1364 143.488 88.706C144.153 88.2713 144.929 88.054 145.815 88.054C146.326 88.054 146.831 88.1392 147.33 88.3097C147.828 88.4801 148.282 88.7571 148.691 89.1406C149.1 89.5199 149.426 90.0227 149.669 90.6491C149.912 91.2756 150.034 92.0469 150.034 92.9631V93.6023H142.466V92.2983H148.5C148.5 91.7443 148.389 91.25 148.167 90.8153C147.95 90.3807 147.639 90.0376 147.234 89.7862C146.833 89.5348 146.36 89.4091 145.815 89.4091C145.214 89.4091 144.694 89.5582 144.255 89.8565C143.821 90.1506 143.486 90.5341 143.252 91.0071C143.017 91.4801 142.9 91.9872 142.9 92.5284V93.3977C142.9 94.1392 143.028 94.7678 143.284 95.2834C143.544 95.7947 143.904 96.1847 144.364 96.4531C144.824 96.7173 145.359 96.8494 145.968 96.8494C146.365 96.8494 146.723 96.794 147.042 96.6832C147.366 96.5682 147.645 96.3977 147.88 96.1719C148.114 95.9418 148.295 95.6562 148.423 95.3153L149.88 95.7244C149.727 96.2188 149.469 96.6534 149.107 97.0284C148.745 97.3991 148.297 97.6889 147.765 97.8977C147.232 98.1023 146.633 98.2045 145.968 98.2045ZM160.058 88.1818L156.427 98H154.893L151.263 88.1818H152.899L155.609 96.0057H155.711L158.422 88.1818H160.058ZM165.814 98.2045C164.868 98.2045 164.052 97.9957 163.366 97.5781C162.684 97.1562 162.158 96.5682 161.787 95.8139C161.421 95.0554 161.237 94.1733 161.237 93.1676C161.237 92.1619 161.421 91.2756 161.787 90.5085C162.158 89.7372 162.673 89.1364 163.334 88.706C163.999 88.2713 164.774 88.054 165.661 88.054C166.172 88.054 166.677 88.1392 167.176 88.3097C167.674 88.4801 168.128 88.7571 168.537 89.1406C168.946 89.5199 169.272 90.0227 169.515 90.6491C169.758 91.2756 169.879 92.0469 169.879 92.9631V93.6023H162.311V92.2983H168.345C168.345 91.7443 168.235 91.25 168.013 90.8153C167.796 90.3807 167.485 90.0376 167.08 89.7862C166.679 89.5348 166.206 89.4091 165.661 89.4091C165.06 89.4091 164.54 89.5582 164.101 89.8565C163.666 90.1506 163.332 90.5341 163.097 91.0071C162.863 91.4801 162.746 91.9872 162.746 92.5284V93.3977C162.746 94.1392 162.874 94.7678 163.129 95.2834C163.389 95.7947 163.749 96.1847 164.21 96.4531C164.67 96.7173 165.205 96.8494 165.814 96.8494C166.21 96.8494 166.568 96.794 166.888 96.6832C167.212 96.5682 167.491 96.3977 167.725 96.1719C167.96 95.9418 168.141 95.6562 168.269 95.3153L169.726 95.7244C169.573 96.2188 169.315 96.6534 168.953 97.0284C168.59 97.3991 168.143 97.6889 167.61 97.8977C167.078 98.1023 166.479 98.2045 165.814 98.2045ZM173.683 84.9091V98H172.174V84.9091H173.683ZM180.434 98.2045C179.548 98.2045 178.77 97.9936 178.101 97.5717C177.436 97.1499 176.917 96.5597 176.542 95.8011C176.171 95.0426 175.985 94.1562 175.985 93.142C175.985 92.1193 176.171 91.2266 176.542 90.4638C176.917 89.701 177.436 89.1087 178.101 88.6868C178.77 88.2649 179.548 88.054 180.434 88.054C181.321 88.054 182.096 88.2649 182.761 88.6868C183.43 89.1087 183.95 89.701 184.321 90.4638C184.696 91.2266 184.883 92.1193 184.883 93.142C184.883 94.1562 184.696 95.0426 184.321 95.8011C183.95 96.5597 183.43 97.1499 182.761 97.5717C182.096 97.9936 181.321 98.2045 180.434 98.2045ZM180.434 96.8494C181.108 96.8494 181.662 96.6768 182.096 96.3317C182.531 95.9865 182.853 95.5327 183.061 94.9702C183.27 94.4077 183.375 93.7983 183.375 93.142C183.375 92.4858 183.27 91.8743 183.061 91.3075C182.853 90.7408 182.531 90.2827 182.096 89.9332C181.662 89.5838 181.108 89.4091 180.434 89.4091C179.761 89.4091 179.207 89.5838 178.772 89.9332C178.338 90.2827 178.016 90.7408 177.807 91.3075C177.598 91.8743 177.494 92.4858 177.494 93.142C177.494 93.7983 177.598 94.4077 177.807 94.9702C178.016 95.5327 178.338 95.9865 178.772 96.3317C179.207 96.6768 179.761 96.8494 180.434 96.8494ZM187.186 101.682V88.1818H188.643V89.7415H188.822C188.933 89.571 189.086 89.3537 189.282 89.0895C189.483 88.821 189.768 88.5824 190.139 88.3736C190.514 88.1605 191.021 88.054 191.66 88.054C192.487 88.054 193.216 88.2607 193.846 88.674C194.477 89.0874 194.969 89.6733 195.323 90.4318C195.677 91.1903 195.853 92.0852 195.853 93.1165C195.853 94.1562 195.677 95.0575 195.323 95.8203C194.969 96.5788 194.479 97.1669 193.853 97.5845C193.226 97.9979 192.504 98.2045 191.686 98.2045C191.055 98.2045 190.55 98.1001 190.171 97.8913C189.792 97.6783 189.5 97.4375 189.295 97.169C189.091 96.8963 188.933 96.6705 188.822 96.4915H188.694V101.682H187.186ZM188.669 93.0909C188.669 93.8324 188.777 94.4865 188.995 95.0533C189.212 95.6158 189.53 96.0568 189.947 96.3764C190.365 96.6918 190.876 96.8494 191.481 96.8494C192.112 96.8494 192.638 96.6832 193.06 96.3509C193.486 96.0142 193.806 95.5625 194.019 94.9957C194.236 94.4247 194.345 93.7898 194.345 93.0909C194.345 92.4006 194.238 91.7784 194.025 91.2244C193.817 90.6662 193.499 90.2251 193.073 89.9013C192.651 89.5732 192.121 89.4091 191.481 89.4091C190.868 89.4091 190.352 89.5646 189.934 89.8757C189.517 90.1825 189.201 90.6129 188.988 91.1669C188.775 91.7166 188.669 92.358 188.669 93.0909ZM202.271 98.2045C201.325 98.2045 200.509 97.9957 199.823 97.5781C199.141 97.1562 198.615 96.5682 198.244 95.8139C197.878 95.0554 197.694 94.1733 197.694 93.1676C197.694 92.1619 197.878 91.2756 198.244 90.5085C198.615 89.7372 199.13 89.1364 199.791 88.706C200.456 88.2713 201.231 88.054 202.118 88.054C202.629 88.054 203.134 88.1392 203.633 88.3097C204.131 88.4801 204.585 88.7571 204.994 89.1406C205.403 89.5199 205.729 90.0227 205.972 90.6491C206.215 91.2756 206.336 92.0469 206.336 92.9631V93.6023H198.768V92.2983H204.802C204.802 91.7443 204.692 91.25 204.47 90.8153C204.253 90.3807 203.942 90.0376 203.537 89.7862C203.136 89.5348 202.663 89.4091 202.118 89.4091C201.517 89.4091 200.997 89.5582 200.558 89.8565C200.123 90.1506 199.789 90.5341 199.554 91.0071C199.32 91.4801 199.203 91.9872 199.203 92.5284V93.3977C199.203 94.1392 199.331 94.7678 199.586 95.2834C199.846 95.7947 200.206 96.1847 200.667 96.4531C201.127 96.7173 201.662 96.8494 202.271 96.8494C202.667 96.8494 203.025 96.794 203.345 96.6832C203.669 96.5682 203.948 96.3977 204.182 96.1719C204.417 95.9418 204.598 95.6562 204.726 95.3153L206.183 95.7244C206.03 96.2188 205.772 96.6534 205.41 97.0284C205.047 97.3991 204.6 97.6889 204.067 97.8977C203.535 98.1023 202.936 98.2045 202.271 98.2045ZM208.631 98V88.1818H210.089V89.6648H210.191C210.37 89.179 210.694 88.7848 211.162 88.4822C211.631 88.1797 212.16 88.0284 212.748 88.0284C212.858 88.0284 212.997 88.0305 213.163 88.0348C213.329 88.0391 213.455 88.0455 213.54 88.054V89.5881C213.489 89.5753 213.372 89.5561 213.189 89.5305C213.01 89.5007 212.82 89.4858 212.62 89.4858C212.143 89.4858 211.716 89.5859 211.341 89.7862C210.971 89.9822 210.677 90.255 210.459 90.6044C210.246 90.9496 210.14 91.3437 210.14 91.7869V98H208.631ZM222.283 90.3807L220.928 90.7642C220.843 90.5384 220.717 90.3189 220.551 90.1058C220.389 89.8885 220.167 89.7095 219.886 89.5689C219.605 89.4283 219.245 89.358 218.806 89.358C218.205 89.358 217.704 89.4964 217.304 89.7734C216.907 90.0462 216.709 90.3935 216.709 90.8153C216.709 91.1903 216.845 91.4865 217.118 91.7038C217.391 91.9212 217.817 92.1023 218.397 92.2472L219.854 92.6051C220.732 92.8182 221.386 93.1442 221.816 93.5831C222.247 94.0178 222.462 94.5781 222.462 95.2642C222.462 95.8267 222.3 96.3295 221.976 96.7727C221.657 97.2159 221.209 97.5653 220.634 97.821C220.059 98.0767 219.39 98.2045 218.627 98.2045C217.625 98.2045 216.796 97.9872 216.14 97.5526C215.484 97.1179 215.068 96.483 214.894 95.6477L216.326 95.2898C216.462 95.8182 216.72 96.2145 217.099 96.4787C217.483 96.7429 217.983 96.875 218.601 96.875C219.304 96.875 219.863 96.7259 220.276 96.4276C220.693 96.125 220.902 95.7628 220.902 95.3409C220.902 95 220.783 94.7145 220.544 94.4844C220.306 94.25 219.939 94.0753 219.445 93.9602L217.809 93.5767C216.909 93.3636 216.249 93.0334 215.827 92.5859C215.409 92.1342 215.201 91.5696 215.201 90.892C215.201 90.3381 215.356 89.848 215.667 89.4219C215.983 88.9957 216.411 88.6612 216.952 88.4183C217.497 88.1754 218.115 88.054 218.806 88.054C219.777 88.054 220.54 88.267 221.094 88.6932C221.652 89.1193 222.049 89.6818 222.283 90.3807Z" fill="white"/>
+</svg></div>
+                        <div>
+                            <h3>Neto / Maropost Development</h3>
+                            <p>Store customisation, custom development, pickslip designs, integrations and workflow customisation.</p><a href="#contact">Learn More →</a></div>
+                    </article>
+                    <article class="service-card">
+                        <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div>
+                        <div>
+                            <h3>WordPress Development</h3>
+                            <p>Business websites, custom themes, WooCommerce stores and plugin integrations.</p><a href="#contact">Learn More →</a></div>
+                    </article>
+                    <article class="service-card">
+                        <div class="service-icon"><svg fill="#000000" viewBox="0 0 24 24" role="img" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --><path d="M12.645 13.663h3.027c.861 0 1.406-.474 1.406-1.235 0-.717-.545-1.234-1.406-1.234h-3.027c-.1 0-.187.086-.187.172v2.125c.015.1.086.172.187.172zm0 4.896h3.128c.961 0 1.535-.488 1.535-1.35 0-.746-.545-1.35-1.535-1.35h-3.128c-.1 0-.187.087-.187.173v2.34c.015.115.086.187.187.187zM23.72.053l-8.953 8.93h1.464c2.281 0 3.63 1.435 3.63 3 0 1.235-.832 2.14-1.722 2.541-.143.058-.143.259.014.316 1.033.402 1.765 1.48 1.765 2.742 0 1.78-1.19 3.202-3.5 3.202h-6.342c-.1 0-.187-.086-.187-.172V13.85L.062 23.64c-.13.13-.043.359.143.359h23.631a.16.16 0 0 0 .158-.158V.182c.043-.158-.158-.244-.273-.13z"></path></g></svg></div>
+                        <div>
+                            <h3>BigCommerce Development</h3>
+                            <p>Complete store design, theme customisation, feature development and third-party integrations.</p><a href="#contact">Learn More →</a></div>
+                    </article>
+                    <article class="service-card">
+                        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M8 3a4 4 0 0 0 0 8h4V3H8ZM16 3a4 4 0 0 1 0 8h-4V3h4ZM8 13a4 4 0 1 0 4 4v-4H8ZM16 13h-4v4a4 4 0 1 0 4-4Z"/></svg></div>
+                        <div>
+                            <h3>Figma Design (UI/UX)</h3>
+                            <p>Modern UI/UX designs, store layouts, wireframes and complete website mockups before development.</p><a href="#contact">Learn More →</a></div>
+                    </article>
+                    <article class="service-card">
+                        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="m8 5-7 7 7 7M16 5l7 7-7 7M14 3l-4 18"/></svg></div>
+                        <div>
+                            <h3>Custom CSS &amp; JS</h3>
+                            <p>Custom styling, advanced UI interactions, feature enhancements and custom JavaScript functionality.</p><a href="#contact">Learn More →</a></div>
+                    </article>
+                    <article class="service-card">
+                        <div class="service-icon blue"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/></svg></div>
+                        <div>
+                            <h3>Pickslip &amp; Order Templates</h3>
+                            <p>Professional Neto/Maropost pickslip designs and DecoNetwork order, invoice and packing templates.</p><a href="#contact">Learn More →</a></div>
+                    </article>
+                    <article class="service-card">
+                        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></svg></div>
+                        <div>
+                            <h3>Custom Solutions</h3>
+                            <p>Integrations, automation, performance fixes, bug solving and custom business workflows.</p><a href="#contact">Learn More →</a></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="process-section" id="process">
+            <div class="container process-panel">
+                <div class="process-heading"><span class="section-kicker">Our Process</span>
+                    <h2>From Design to Live — A Clear &amp; Simple Process</h2>
+                </div>
+                <div class="process-grid">
+                    <div class="process-step">
+                        <div class="process-icon"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 10h5M10.5 7.5v5"/></svg></div>
+                        <h3>1. Discovery</h3>
+                        <p>Understand your goals, requirements and business needs.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-icon"><svg viewBox="0 0 24 24"><path d="m4 20 4.5-1 10.9-10.9a2.1 2.1 0 0 0-3-3L5.5 16 4 20Z"/><path d="m14.5 6.5 3 3"/></svg></div>
+                        <h3>2. Figma Design</h3>
+                        <p>Create a high-quality design in Figma for your review.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></div>
+                        <h3>3. Review &amp; Approval</h3>
+                        <p>Share the design, collect feedback and make requested changes before development.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-icon"><svg viewBox="0 0 24 24"><path d="m8 5-7 7 7 7M16 5l7 7-7 7M14 3l-4 18"/></svg></div>
+                        <h3>4. Development</h3>
+                        <p>Build and implement the approved design with clean, responsive code.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-icon"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L20 6"/><path d="M12 22a10 10 0 1 0-10-10"/></svg></div>
+                        <h3>5. Final Launch</h3>
+                        <p>Test, deploy and provide support to keep everything running smoothly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="work-section" id="work">
+            <div class="container">
+                <div class="work-head">
+                    <div class="section-heading"><span class="section-kicker">Recent Work</span>
+                        <h2>Selected Projects</h2>
+                        <p>A few visual concepts showing the types of ecommerce experiences I can create.</p>
+                    </div>
+                    <div class="work-controls"><button class="round-btn" id="projectPrev" type="button" aria-label="Previous project">‹</button><button class="round-btn" id="projectNext" type="button" aria-label="Next project">›</button></div>
+                </div>
+                <div class="project-grid" id="projectGrid">
+                    <article class="project-card"><img src="assets/project-dkm.webp" alt="Fishing and outdoor ecommerce storefront concept" loading="lazy">
+                        <div class="project-info">
+                            <h3>DKM Fishing — Redesign Concept</h3>
+                            <div class="project-tags"><span>Neto / Maropost</span><span>Store Redesign</span></div>
+                        </div>
+                    </article>
+                    <article class="project-card"><img src="assets/project-kitchen.webp" alt="Cake decorating ecommerce storefront concept" loading="lazy">
+                        <div class="project-info">
+                            <h3>Kitchen Domain — Redesign Concept</h3>
+                            <div class="project-tags"><span>Neto / Maropost</span><span>UI / UX</span></div>
+                        </div>
+                    </article>
+                    <article class="project-card"><img src="assets/project-outdoor.webp" alt="Outdoor and camping ecommerce storefront concept" loading="lazy">
+                        <div class="project-info">
+                            <h3>Outdoor Store — UI Concept</h3>
+                            <div class="project-tags"><span class="green">Shopify</span><span>Custom Theme</span></div>
+                        </div>
+                    </article>
+                    <article class="project-card"><img src="assets/project-marine.webp" alt="Marine parts and accessories storefront concept" loading="lazy">
+                        <div class="project-info">
+                            <h3>Whitsunday Marine — UI Concept</h3>
+                            <div class="project-tags"><span>Neto</span><span>Product Experience</span></div>
+                        </div>
+                    </article>
+                </div>
+                <div class="project-dots" id="projectDots" aria-label="Project carousel position"><button class="active" aria-label="Project group 1"></button><button aria-label="Project group 2"></button><button aria-label="Project group 3"></button><button aria-label="Project group 4"></button></div>
+                <p class="portfolio-disclaimer" style="text-align:center;color:#77859f;font-size:8px;margin:7px 0 0">These thumbnails are illustrative design concepts, not claims of completed client redesigns.</p>
+            </div>
+        </section>
+
+        <section class="why-section" id="about">
+            <div class="container why-grid">
+                <div class="why-copy"><span class="micro-label">Why Work With Me</span>
+                    <h2>A Reliable Development Partner for Your Business</h2>
+                    <ul class="why-list">
+                        <li>6+ years of real ecommerce development experience</li>
+                        <li>End-to-end service from design to implementation</li>
+                        <li>Figma-first design with approval before development</li>
+                        <li>Clean, scalable and user-friendly solutions</li>
+                        <li>Timely delivery and clear communication</li>
+                        <li>Ongoing support and maintenance</li>
+                    </ul>
+                </div>
+                <div class="proof-grid">
+                    <div class="proof-item"><span class="proof-icon"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v9a5 5 0 0 1-10 0V4Z"/><path d="M7 7H4v3a4 4 0 0 0 4 4M17 7h3v3a4 4 0 0 1-4 4"/></svg></span><span><strong>6+</strong><small>Years Experience</small></span></div>
+                    <div class="proof-item"><span class="proof-icon"><svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></svg></span><span><strong>Figma</strong><small>Design First</small></span></div>
+                    <div class="proof-item"><span class="proof-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 7 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8M18 15a6 6 0 0 1 4 5"/></svg></span><span><strong>Multi</strong><small>Platform Expertise</small></span></div>
+                    <div class="proof-item"><span class="proof-icon"><svg viewBox="0 0 24 24"><path d="M4 14a8 8 0 1 1 16 0v4a2 2 0 0 1-2 2h-2v-6h4M4 14v6h4v-6H4Z"/><path d="M12 22h3"/></svg></span><span><strong>Ongoing</strong><small>Support &amp; Maintenance</small></span></div>
+                </div>
+                <div class="tools-wrap"><span class="micro-label">Tools &amp; Technologies</span>
+                    <div class="tools-grid">
+                        <div class="tool"><span class="tool-mark figma"><svg viewBox="-64 0 384 384" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <g> <path d="M64,384 C99.328,384 128,355.328 128,320 L128,256 L64,256 C28.672,256 0,284.672 0,320 C0,355.328 28.672,384 64,384 Z" fill="#0ACF83"> </path> <path d="M0,192 C0,156.672 28.672,128 64,128 L128,128 L128,256 L64,256 C28.672,256 0,227.328 0,192 Z" fill="#A259FF"> </path> <path d="M0,64 C0,28.672 28.672,0 64,0 L128,0 L128,128 L64,128 C28.672,128 0,99.328 0,64 Z" fill="#F24E1E"> </path> <path d="M128,0 L192,0 C227.328,0 256,28.672 256,64 C256,99.328 227.328,128 192,128 L128,128 L128,0 Z" fill="#FF7262"> </path> <path d="M256,192 C256,227.328 227.328,256 192,256 C156.672,256 128,227.328 128,192 C128,156.672 156.672,128 192,128 C227.328,128 256,156.672 256,192 Z" fill="#1ABCFE"> </path> </g> </g></svg></span>Figma</div>
+                        <div class="tool"><span class="tool-mark vscode"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path d="M21.0016 3.11679C21.0016 2.23783 20.0175 2.23782 19.5801 2.34769C20.1924 1.86426 20.9105 1.98147 21.1656 2.12796L27.079 5.02747C27.6424 5.30375 27.9998 5.8786 27.9998 6.50857V25.5831C27.9998 26.2215 27.6329 26.8025 27.058 27.0743L21.4937 29.7054C21.1109 29.8701 20.2799 30.2767 19.5801 29.7053C20.4549 29.8702 20.9287 29.2476 21.0016 28.8264V3.11679Z" fill="url(#paint0_linear_87_8101)"></path> <path d="M19.6512 2.3319C20.1154 2.24017 21.0018 2.28271 21.0018 3.11685V9.68254L3.07359 23.2453C2.76022 23.4824 2.3192 23.443 2.05229 23.1542L0.204532 21.1548C-0.0849358 20.8416 -0.0646824 20.3513 0.249624 20.0633L19.5802 2.34775L19.6512 2.3319Z" fill="url(#paint1_linear_87_8101)"></path> <path d="M21.0018 22.3708L3.07359 8.80801C2.76022 8.57094 2.3192 8.61028 2.05229 8.8991L0.204532 10.8985C-0.0849358 11.2117 -0.0646824 11.702 0.249624 11.9901L19.5802 29.7056C20.455 29.8704 20.9289 29.2478 21.0018 28.8266V22.3708Z" fill="url(#paint2_linear_87_8101)"></path> <defs> <linearGradient id="paint0_linear_87_8101" x1="23.79" y1="2" x2="23.79" y2="30" gradientUnits="userSpaceOnUse"> <stop stop-color="#32B5F1"></stop> <stop offset="1" stop-color="#2B9FED"></stop> </linearGradient> <linearGradient id="paint1_linear_87_8101" x1="21.0018" y1="5.53398" x2="1.0217" y2="22.3051" gradientUnits="userSpaceOnUse"> <stop stop-color="#0F6FB3"></stop> <stop offset="0.270551" stop-color="#1279B7"></stop> <stop offset="0.421376" stop-color="#1176B5"></stop> <stop offset="0.618197" stop-color="#0E69AC"></stop> <stop offset="0.855344" stop-color="#0F70AF"></stop> <stop offset="1" stop-color="#0F6DAD"></stop> </linearGradient> <linearGradient id="paint2_linear_87_8101" x1="1.15522" y1="9.98389" x2="21.0791" y2="26.4808" gradientUnits="userSpaceOnUse"> <stop stop-color="#1791D2"></stop> <stop offset="1" stop-color="#1173C5"></stop> </linearGradient> </defs> </g></svg></span>VS
+                            Code
+                        </div>
+                        <div class="tool"><span class="tool-mark github"><svg viewBox="-1.65 0 259.3 259.3" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <g> <path fill="#9EDCF2" d="M200.9,199.8c0,13.9-32.2,25.1-71.9,25.1c-39.7,0-71.9-11.3-71.9-25.1c0-13.9,32.2-25.1,71.9-25.1C168.7,174.7,200.9,185.9,200.9,199.8L200.9,199.8z M200.9,199.8"></path> <g> <defs> <path id="SVGID_1_" d="M98.1,244.8c1.6,7.5,5.5,11.9,9.4,14.5l41.1,0c5-3.4,10.1-9.8,10.1-21.8v-31c0,0,0.6-7.7,7.7-10.2c0,0,4.1-2.9-0.3-4.5c0,0-19.5-1.6-19.5,14.4v23.6c0,0,0.8,8.7-3.8,12.3v-29.2c0,0,0.3-9.3,5.1-12.8c0,0,3.2-5.7-3.8-4.2c0,0-13.4,1.9-14,17.6l-0.3,30h-3.2l-0.3-30c-0.6-15.6-14-17.6-14-17.6c-7-1.6-3.8,4.2-3.8,4.2c4.8,3.5,5.1,12.8,5.1,12.8v29.5c-4.6-3.3-3.8-12.6-3.8-12.6v-23.6c0-16-19.5-14.4-19.5-14.4c-4.5,1.6-0.3,4.5-0.3,4.5c7,2.6,7.7,10.2,7.7,10.2v21.7L98.1,244.8z"></path> </defs> <clipPath id="SVGID_2_"> <use xlink:href="#SVGID_1_" overflow="visible"></use> </clipPath> <path clip-path="url(#SVGID_2_)" fill="#7DBCE7" d="M200.9,199.8c0,13.9-32.2,25.1-71.9,25.1c-39.7,0-71.9-11.3-71.9-25.1c0-13.9,32.2-25.1,71.9-25.1C168.7,174.7,200.9,185.9,200.9,199.8L200.9,199.8z M200.9,199.8"></path> </g> <path fill="#9EDCF2" d="M46.9,125.9l-2.1,7.2c0,0-0.5,2.6,1.9,3.1c2.6-0.1,2.4-2.5,2.2-3.2L46.9,125.9L46.9,125.9z M46.9,125.9"></path> <path fill="#010101" d="M255.8,95.6l0.2-0.9c-21.1-4.2-42.7-4.3-55.8-3.7c2.1-7.7,2.8-16.7,2.8-26.6c0-14.3-5.4-25.7-14-34.3c1.5-4.9,3.5-15.8-2-29.7c0,0-9.8-3.1-32.1,11.8c-8.7-2.2-18-3.3-27.3-3.3c-10.2,0-20.5,1.3-30.2,3.9C74.4-2.9,64.3,0.3,64.3,0.3c-6.6,16.5-2.5,28.8-1.3,31.8c-7.8,8.4-12.5,19.1-12.5,32.2c0,9.9,1.1,18.8,3.9,26.5c-13.2-0.5-34-0.3-54.4,3.8l0.2,0.9c20.4-4.1,41.4-4.2,54.5-3.7c0.6,1.6,1.3,3.2,2,4.7c-13,0.4-35.1,2.1-56.3,8.1l0.3,0.9c21.4-6,43.7-7.6,56.6-8c7.8,14.4,23,23.8,50.2,26.7c-3.9,2.6-7.8,7-9.4,14.5c-5.3,2.5-21.9,8.7-31.9-8.5c0,0-5.6-10.2-16.3-11c0,0-10.4-0.2-0.7,6.5c0,0,6.9,3.3,11.7,15.6c0,0,6.3,21,36.4,14.2V177c0,0-0.6,7.7-7.7,10.2c0,0-4.2,2.9,0.3,4.5c0,0,19.5,1.6,19.5-14.4v-23.6c0,0-0.8-9.4,3.8-12.6v38.8c0,0-0.3,9.3-5.1,12.8c0,0-3.2,5.7,3.8,4.2c0,0,13.4-1.9,14-17.6l0.3-39.3h3.2l0.3,39.3c0.6,15.6,14,17.6,14,17.6c7,1.6,3.8-4.2,3.8-4.2c-4.8-3.5-5.1-12.8-5.1-12.8v-38.5c4.6,3.6,3.8,12.3,3.8,12.3v23.6c0,16,19.5,14.4,19.5,14.4c4.5-1.6,0.3-4.5,0.3-4.5c-7-2.6-7.7-10.2-7.7-10.2v-31c0-12.1-5.1-18.5-10.1-21.8c29-2.9,42.9-12.2,49.3-26.8c12.7,0.3,35.6,1.9,57.4,8.1l0.3-0.9c-21.7-6.1-44.4-7.7-57.3-8.1c0.6-1.5,1.1-3,1.6-4.6C212.9,91.4,234.6,91.4,255.8,95.6L255.8,95.6z M255.8,95.6"></path> <path fill="#F5CCB3" d="M174.6,63.7c6.2,5.7,9.9,12.5,9.9,19.8c0,34.4-25.6,35.3-57.2,35.3c-31.6,0-57.2-4.8-57.2-35.3c0-7.3,3.6-14.1,9.8-19.7c10.3-9.4,27.7-4.4,47.4-4.4C147,59.4,164.3,54.3,174.6,63.7L174.6,63.7z M174.6,63.7"></path> <path fill="#FFFFFF" d="M108.3,85.3c0,9.5-5.3,17.1-11.9,17.1c-6.6,0-11.9-7.7-11.9-17.1c0-9.5,5.3-17.1,11.9-17.1C103,68.1,108.3,75.8,108.3,85.3L108.3,85.3z M108.3,85.3"></path> <path fill="#AF5C51" d="M104.5,85.5c0,6.3-3.6,11.4-7.9,11.4c-4.4,0-7.9-5.1-7.9-11.4c0-6.3,3.6-11.4,7.9-11.4C100.9,74.1,104.5,79.2,104.5,85.5L104.5,85.5z M104.5,85.5"></path> <path fill="#FFFFFF" d="M172.2,85.3c0,9.5-5.3,17.1-11.9,17.1c-6.6,0-11.9-7.7-11.9-17.1c0-9.5,5.3-17.1,11.9-17.1C166.8,68.1,172.2,75.8,172.2,85.3L172.2,85.3z M172.2,85.3"></path> <path fill="#AF5C51" d="M168.3,85.5c0,6.3-3.6,11.4-7.9,11.4c-4.4,0-7.9-5.1-7.9-11.4c0-6.3,3.6-11.4,7.9-11.4C164.8,74.1,168.3,79.2,168.3,85.5L168.3,85.5z M168.3,85.5"></path> <path fill="#AF5C51" d="M130.5,100.5c0,1.6-1.3,3-3,3c-1.6,0-3-1.3-3-3s1.3-3,3-3C129.1,97.5,130.5,98.8,130.5,100.5L130.5,100.5z M130.5,100.5"></path> <path fill="#AF5C51" d="M120.6,108c-0.2-0.5,0.1-1,0.6-1.2c0.5-0.2,1,0.1,1.2,0.6c0.8,2.2,2.8,3.6,5.1,3.6c2.3,0,4.3-1.5,5.1-3.6c0.2-0.5,0.7-0.8,1.2-0.6c0.5,0.2,0.8,0.7,0.6,1.2c-1,2.9-3.8,4.9-6.9,4.9C124.4,112.9,121.6,110.9,120.6,108L120.6,108z M120.6,108"></path> <path fill="#C4E5D9" d="M54.5,121.6c0,0.8-0.9,1.4-2.1,1.4c-1.1,0-2.1-0.6-2.1-1.4c0-0.8,0.9-1.4,2.1-1.4C53.6,120.2,54.5,120.8,54.5,121.6L54.5,121.6z M54.5,121.6"></path> <path fill="#C4E5D9" d="M60.3,124.8c0,0.8-0.9,1.4-2.1,1.4c-1.1,0-2.1-0.6-2.1-1.4c0-0.8,0.9-1.4,2.1-1.4C59.4,123.4,60.3,124,60.3,124.8L60.3,124.8z M60.3,124.8"></path> <path fill="#C4E5D9" d="M63.8,129c0,0.8-0.9,1.4-2.1,1.4c-1.1,0-2.1-0.6-2.1-1.4c0-0.8,0.9-1.4,2.1-1.4C62.9,127.5,63.8,128.2,63.8,129L63.8,129z M63.8,129"></path> <path fill="#C4E5D9" d="M67,133.8c0,0.8-0.9,1.4-2.1,1.4c-1.1,0-2.1-0.6-2.1-1.4c0-0.8,0.9-1.4,2.1-1.4C66.1,132.3,67,133,67,133.8L67,133.8z M67,133.8"></path> <path fill="#C4E5D9" d="M70.5,138.2c0,0.8-0.9,1.4-2.1,1.4c-1.1,0-2.1-0.6-2.1-1.4c0-0.8,0.9-1.4,2.1-1.4C69.6,136.8,70.5,137.4,70.5,138.2L70.5,138.2z M70.5,138.2"></path> <path fill="#C4E5D9" d="M75.3,142.1c0,0.8-0.9,1.4-2.1,1.4c-1.1,0-2.1-0.6-2.1-1.4c0-0.8,0.9-1.4,2.1-1.4C74.4,140.6,75.3,141.3,75.3,142.1L75.3,142.1z M75.3,142.1"></path> <path fill="#C4E5D9" d="M82,144.6c0,0.8-0.9,1.4-2.1,1.4c-1.1,0-2.1-0.6-2.1-1.4c0-0.8,0.9-1.4,2.1-1.4C81.1,143.2,82,143.8,82,144.6L82,144.6z M82,144.6"></path> <path fill="#C4E5D9" d="M88.7,144.6c0,0.8-0.9,1.4-2.1,1.4c-1.1,0-2.1-0.6-2.1-1.4c0-0.8,0.9-1.4,2.1-1.4C87.8,143.2,88.7,143.8,88.7,144.6L88.7,144.6z M88.7,144.6"></path> <path fill="#C4E5D9" d="M95.5,143.5c0,0.8-0.9,1.4-2.1,1.4c-1.1,0-2.1-0.6-2.1-1.4c0-0.8,0.9-1.4,2.1-1.4C94.5,142.1,95.5,142.7,95.5,143.5L95.5,143.5z M95.5,143.5"></path> </g> </g></svg></span>GitHub</div>
+                        <div class="tool"><span class="tool-mark html"><svg viewBox="-52.5 0 361 361" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMinYMin meet" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --><path d="M255.555 70.766l-23.241 260.36-104.47 28.962-104.182-28.922L.445 70.766h255.11z" fill="#E44D26"></path><path d="M128 337.95l84.417-23.403 19.86-222.49H128V337.95z" fill="#F16529"></path><path d="M82.82 155.932H128v-31.937H47.917l.764 8.568 7.85 88.01H128v-31.937H85.739l-2.919-32.704zM90.018 236.542h-32.06l4.474 50.146 65.421 18.16.147-.04V271.58l-.14.037-35.568-9.604-2.274-25.471z" fill="#EBEBEB"></path><path d="M24.18 0h16.23v16.035h14.847V0h16.231v48.558h-16.23v-16.26H40.411v16.26h-16.23V0zM92.83 16.103H78.544V0h44.814v16.103h-14.295v32.455h-16.23V16.103h-.001zM130.47 0h16.923l10.41 17.062L168.203 0h16.93v48.558h-16.164V24.49l-11.166 17.265h-.28L146.35 24.49v24.068h-15.88V0zM193.21 0h16.235v32.508h22.824v16.05h-39.06V0z"></path><path d="M127.89 220.573h39.327l-3.708 41.42-35.62 9.614v33.226l65.473-18.145.48-5.396 7.506-84.08.779-8.576H127.89v31.937zM127.89 155.854v.078h77.143l.64-7.178 1.456-16.191.763-8.568H127.89v31.86z" fill="#FFF"></path></g></svg></span>HTML</div>
+                        <div class="tool"><span class="tool-mark css"><svg viewBox="-52.5 0 361 361" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --><path d="M127.844 360.088L23.662 331.166.445 70.766h255.11l-23.241 260.36-104.47 28.962z" fill="#264DE4"></path><path d="M212.417 314.547l19.86-222.49H128V337.95l84.417-23.403z" fill="#2965F1"></path><path d="M53.669 188.636l2.862 31.937H128v-31.937H53.669zM47.917 123.995l2.903 31.937H128v-31.937H47.917zM128 271.58l-.14.037-35.568-9.604-2.274-25.471h-32.06l4.474 50.146 65.421 18.16.147-.04V271.58z" fill="#EBEBEB"></path><path d="M60.484 0h38.68v16.176H76.66v16.176h22.506v16.175H60.484V0zM106.901 0h38.681v14.066h-22.505v2.813h22.505v32.352h-38.68V34.46h22.505v-2.813H106.9V0zM153.319 0H192v14.066h-22.505v2.813H192v32.352h-38.681V34.46h22.505v-2.813H153.32V0z"></path><path d="M202.127 188.636l5.765-64.641H127.89v31.937h45.002l-2.906 32.704H127.89v31.937h39.327l-3.708 41.42-35.62 9.614v33.226l65.473-18.145.48-5.396 7.506-84.08.779-8.576z" fill="#FFF"></path></g></svg></span>CSS</div>
+                        <div class="tool"><span class="tool-mark js"><svg viewBox="0 0 256 256" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <g> <path d="M0,0 L256,0 L256,256 L0,256 L0,0 Z" fill="#F7DF1E"> </path> <path d="M67.311746,213.932292 L86.902654,202.076241 C90.6821079,208.777346 94.1202286,214.447137 102.367086,214.447137 C110.272203,214.447137 115.256076,211.354819 115.256076,199.326883 L115.256076,117.528787 L139.313575,117.528787 L139.313575,199.666997 C139.313575,224.58433 124.707759,235.925943 103.3984,235.925943 C84.1532952,235.925943 72.9819429,225.958603 67.3113397,213.93026" fill="#000000"> </path> <path d="M152.380952,211.354413 L171.969422,200.0128 C177.125994,208.433981 183.827911,214.619835 195.684368,214.619835 C205.652521,214.619835 212.009041,209.635962 212.009041,202.762159 C212.009041,194.513676 205.479416,191.592025 194.481168,186.78207 L188.468419,184.202565 C171.111213,176.81473 159.597308,167.53534 159.597308,147.944838 C159.597308,129.901308 173.344508,116.153295 194.825752,116.153295 C210.119924,116.153295 221.117765,121.48094 229.021663,135.400432 L210.29059,147.428775 C206.166146,140.040127 201.699556,137.119289 194.826159,137.119289 C187.78047,137.119289 183.312254,141.587098 183.312254,147.428775 C183.312254,154.646349 187.78047,157.568406 198.089956,162.036622 L204.103924,164.614095 C224.553448,173.378641 236.067352,182.313448 236.067352,202.418387 C236.067352,224.071924 219.055137,235.927975 196.200432,235.927975 C173.860978,235.927975 159.425829,225.274311 152.381359,211.354413" fill="#000000"> </path> </g> </g></svg></span>JavaScript</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="feedback-section" aria-label="Client feedback area">
+            <div class="container">
+                <div class="feedback-box">
+                    <div class="quote-mark">“</div>
+                    <div class="feedback-copy"><b>Client Feedback</b>This space is reserved for genuine client feedback. After a project is completed, an approved client review can be featured here.</div>
+                    <div class="feedback-divider"></div>
+                    <div class="avatar" aria-hidden="true">☺</div>
+                    <div class="feedback-source"><strong>Client Review</strong><small>Shared with permission</small></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section" id="contact">
+            <div class="container">
+                <div class="cta">
+                    <div class="cta-left">
+                        <div class="cta-icon" aria-hidden="true">➤</div>
+                        <div>
+                            <h2>Let’s Work Together</h2>
+                            <p>Have a project in mind? Get in touch and let’s build something great for your business.</p>
+                        </div>
+                    </div><a class="btn btn-white" href="mailto:pnkajkumar545@gmail.com?subject=Ecommerce%20Project%20Enquiry">Get a Quote Now <span class="arrow">→</span></a></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark">&lt;/&gt;</span><span><span class="brand-title">Pankaj Dev</span><span class="brand-sub">Ecommerce &amp; Web Solutions</span></span></a>
+                    <p>Ecommerce design, development and custom solutions for Shopify, Neto/Maropost, BigCommerce, WordPress and more.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links" style="grid-template-columns:1fr"><a href="#home">Home</a><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+                </div>
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <div class="footer-links"><a href="#services">Shopify Development</a><a href="#services">Figma Design</a><a href="#services">Neto / Maropost</a><a href="#services">Pickslip Designs</a><a href="#services">WordPress Development</a><a href="#services">DecoNetwork Templates</a>
+                        <a href="#services">BigCommerce Development</a><a href="#services">Custom CSS &amp; JS</a><a href="#services">Landing Pages</a></div>
+                </div>
+                <div class="footer-col footer-contact">
+                    <h3>Get in Touch</h3><a href="mailto:pnkajkumar545@gmail.com"><span class="mini-icon"><svg viewBox="0 0 1024 1024" class="icon" version="1.1" xmlns="http://www.w3.org/2000/svg" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --><path d="M262.8 139.5l497.4-2.5v219.2s59.7 25.8 66.9 30.5c21.6 14.3 53.6 20 53.6 92.3v323.7c0 41.2-33.4 74.5-74.5 74.5H216.4c-41.2 0-74.5-33.4-74.5-74.5V497c0-5.4 0.6-15.2 0-27-1.3-25.8 3.7-51.1 29.7-70.2 15.1-11.1 34.5-18.5 51-25.9 22.4-10.1 40.2-17.9 40.2-17.9V139.5z" fill="#FFFFFF"></path><path d="M262.8 399.8l-38.7 17.3-0.4 0.2c-16.2 6.4-26.4 12.4-32.6 18.5l71.8 38.8v-74.8zM797.8 416.7L760.2 400v74.4l70.6-38.2c-6.5-5.6-16.9-11.5-33-19.5z" fill="#E6E6E6"></path><path d="M252.6 753.6V560.7c0-5.5-4.5-10-10-10s-10 4.5-10 10v192.9c0 19.5 15.9 35.4 35.4 35.4h298.8c5.5 0 10-4.5 10-10s-4.5-10-10-10H267.9c-8.4-0.1-15.3-7-15.3-15.4z" fill="#06F3FF"></path><path d="M302.8 368.6zM878 437.7c0 0.2 0.1 0.3 0.1 0.4 0-0.1-0.1-0.3-0.1-0.4zM607.2 475.5c15.4-8.5 27.6-20.2 35.1-33.4 2.4-2.2 3.8-5.1 4-8.3 0.3-0.8 0.7-1.7 1-2.5h-1c-0.2-6.8-5.9-12.2-12.8-12.2-6.6 0-12.1 5-12.7 11.6h-0.2c-9.9 12.4-23 21.1-39.2 27.3-16.2 6.2-35.6 10.2-58.2 10.2-23.4 0-42.8-4.6-61-12-17.9-7.2-33-19.9-43.2-36.2-10-16.1-15-33.3-15-53 0-20.2 5.1-39.6 14.1-58.3 8.7-18.3 22.8-33.4 40.4-43.4 17.8-10.3 38.2-15.6 63.7-15.6 30.1 0 53.6 7.9 70.4 23.3 16.8 15.4 21.8 34.6 21.8 57.5 0 12.8-1.6 25.1-7.5 37-5.9 11.9-11.7 18.4-21.3 25.5-7.1 5.4-23.1 11.7-27.7 11.7-1.5 0-2.8-0.6-3.9-1.8-1.1-1.1-1.6-2.9-1.6-5.2 0.3-4.3 1-8.6 2-12.9l21-80.3c1-1.8 1.8-3.7 1.8-5.9l-0.1-0.6 0.1-0.4h-0.1v-0.1c0-6.7-5.6-12.2-12.4-12.2-3.3 0-6.4 1.2-8.8 3.5-2.3 2.3-3.7 5.4-3.7 8.7l0.1 1.1c0 0.8 0.3 1.5 0.5 2.2l-1.3 4.7c-8-12.7-26.8-20.5-43.7-20.5-14.3 0-35.7 9.9-50.3 32.2-10.8 17.1-17 36.7-17.8 56.8-0.6 17.7 4.7 33.4 15 44 10.3 10.6 23 13.7 30.9 13.7 14.5 0 27.4-5.3 38.5-15.9 1.1 4.8 3.9 9 7.9 11.8 3.9 2.7 9.8 4.1 17.7 4.1 29.1 0 55.9-15.2 70.7-35.6 12.7-17.3 19.8-40.6 19.8-64.3 0-19.9-3.2-38.3-13-55.1-9.8-16.8-22.4-29.8-40.9-38.9-18.5-9.1-39.6-13.7-63.4-13.7-28 0-53 5.7-74.8 17-21.8 11.3-39 28.3-51.5 50.8-12.6 22.6-18.9 46.9-18.9 73.1-0.2 23.1 5.5 45.8 16.6 66.1 11.2 20.9 29 37.4 50.6 47.2 22.7 10.4 49.5 15.6 80.7 15.6 32 0 59.3-6.1 81.6-18.4zM530 368.6c-3.7 10.9-8 19.2-13 24.9-3.5 4-7.1 6.9-10.6 8.8-4.7 2.6-8.2 4.6-13.6 4.6-7.2 0-16.3-2.8-21.1-8.4-4.9-5.6-7.3-14.3-7.3-26.1 0-8.8 4.6-19 8.1-30.4 3.5-11.4 8.7-17.2 15.6-23.4 6.9-6.2 13.2-7.9 21.3-7.9 7.6 0 15.6 2.2 20.5 7.8 5 5.6 8.1 10 8.1 20.5 0.1 9.3-4.4 18.7-8 29.6z" fill="#005BFF"></path><path d="M878.1 438.1c0-0.2-0.1-0.3-0.1-0.4-8.7-30.2-37.2-44.3-62.8-57l-0.4-0.2-54.6-24.4V137l-497.4 2.5V356l-54.2 24.2c-31.1 12.3-66.7 32.3-66.7 77.5v345.1c0 41 33.4 74.4 74.4 74.4h590c41 0 74.4-33.4 74.4-74.4V457.7c0-7.2-0.9-13.7-2.6-19.6zM760.2 400l37.6 16.8c16.2 8 26.5 13.9 33 19.4l-70.6 38.2V400z m-457.4-31.4V179.3l417.4-2.1V496l-199 107.7c-6.1 3.3-13.5 3.3-19.6 0L302.8 496.2V368.6z m-40 31.2v74.8L191 435.7c6.2-6.1 71.8-35.9 71.8-35.9z m577.9 403c0 19-15.4 34.4-34.4 34.4h-590c-19 0-34.4-15.4-34.4-34.4V476.3L482.4 639c9 4.9 18.9 7.3 28.9 7.3 9.9 0 19.8-2.4 28.9-7.3l300.5-162.7v326.5z" fill="#005BFF"></path></g></svg></span>pnkajkumar545@gmail.com</a>
+                    <a href="tel:+917009578036"><span class="mini-icon"><svg fill="#000000" viewBox="0 0 32 32" style="fill-rule: evenodd; clip-rule: evenodd; stroke-linejoin: round; stroke-miterlimit: 2;" version="1.1" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:serif="http://www.serif.com/" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <g transform="matrix(1,0,0,1,-192,-192)"> <g transform="matrix(0.866025,-0.5,0.5,0.866025,-80.8359,134.738)"> <path d="M217,197C217,195.895 216.105,195 215,195L213.766,195C210.625,195 207.868,197.092 207.024,200.118C205.549,205.376 205.549,210.624 207.053,215.873C207.893,218.886 210.638,220.97 213.766,220.97C214.197,221 214.615,221 215,221C216.105,221 217,220.105 217,219L217,215C217,214.47 216.789,213.961 216.414,213.586C216.039,213.211 215.53,213 215,213L213.404,213C212.519,213 211.739,212.419 211.486,211.571C210.829,209.188 210.829,206.812 211.508,204.436C211.757,203.597 212.528,203.022 213.404,203.022C213.899,203 214.465,203 215,203C215.53,203 216.039,202.789 216.414,202.414C216.789,202.039 217,201.53 217,201L217,197Z" style="fill:#90e0ef;"></path> </g> <g transform="matrix(0.866025,-0.5,0.5,0.866025,-80.8359,134.738)"> <path d="M218,197C218,195.343 216.657,194 215,194L213.766,194C210.176,194 207.026,196.391 206.061,199.849C204.535,205.287 204.535,210.717 206.091,216.146C207.051,219.58 210.174,221.957 213.737,221.97C214.167,221.999 214.6,222 215,222C215,222 215,222 215,222C216.657,222 218,220.657 218,219L218,215C218,214.204 217.684,213.441 217.121,212.879C216.559,212.316 215.796,212 215,212L213.403,212C212.965,212 212.578,211.715 212.448,211.297C211.844,209.097 211.843,206.907 212.467,204.717C212.592,204.304 212.972,204.022 213.404,204.022C213.418,204.022 213.433,204.021 213.447,204.021C213.929,204 214.48,204 215,204C215.796,204 216.559,203.684 217.121,203.121C217.684,202.559 218,201.796 218,201L218,197ZM216,197L216,201C216,201.265 215.895,201.52 215.707,201.707C215.52,201.895 215.265,202 215,202C215,202 215,202 215,202C214.458,202 213.884,202 213.381,202.022C212.072,202.032 210.923,202.895 210.549,204.15C210.548,204.154 210.547,204.158 210.546,204.161C209.816,206.717 209.815,209.274 210.522,211.837C210.524,211.843 210.526,211.849 210.528,211.856C210.907,213.128 212.077,214 213.404,214L215,214C215.265,214 215.52,214.105 215.707,214.293C215.895,214.48 216,214.735 216,215C216,215 216,219 216,219C216,219.552 215.552,220 215,220C214.637,220 214.242,220.001 213.835,219.973C213.812,219.971 213.789,219.97 213.766,219.97C211.087,219.97 208.736,218.185 208.016,215.605C208.015,215.602 208.015,215.6 208.014,215.598C206.562,210.531 206.562,205.464 207.986,200.389C207.987,200.388 207.987,200.388 207.987,200.387C208.711,197.794 211.074,196 213.766,196L215,196C215.552,196 216,196.448 216,197Z" style="fill:#1990a7;"></path> </g> </g> </g></svg></span>+91 70095 78036</a>
+                    <div class="footer-social"><a href="mailto:pnkajkumar545@gmail.com" aria-label="Email"><svg viewBox="0 0 1024 1024" class="icon" version="1.1" xmlns="http://www.w3.org/2000/svg" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --><path d="M262.8 139.5l497.4-2.5v219.2s59.7 25.8 66.9 30.5c21.6 14.3 53.6 20 53.6 92.3v323.7c0 41.2-33.4 74.5-74.5 74.5H216.4c-41.2 0-74.5-33.4-74.5-74.5V497c0-5.4 0.6-15.2 0-27-1.3-25.8 3.7-51.1 29.7-70.2 15.1-11.1 34.5-18.5 51-25.9 22.4-10.1 40.2-17.9 40.2-17.9V139.5z" fill="#FFFFFF"></path><path d="M262.8 399.8l-38.7 17.3-0.4 0.2c-16.2 6.4-26.4 12.4-32.6 18.5l71.8 38.8v-74.8zM797.8 416.7L760.2 400v74.4l70.6-38.2c-6.5-5.6-16.9-11.5-33-19.5z" fill="#E6E6E6"></path><path d="M252.6 753.6V560.7c0-5.5-4.5-10-10-10s-10 4.5-10 10v192.9c0 19.5 15.9 35.4 35.4 35.4h298.8c5.5 0 10-4.5 10-10s-4.5-10-10-10H267.9c-8.4-0.1-15.3-7-15.3-15.4z" fill="#06F3FF"></path><path d="M302.8 368.6zM878 437.7c0 0.2 0.1 0.3 0.1 0.4 0-0.1-0.1-0.3-0.1-0.4zM607.2 475.5c15.4-8.5 27.6-20.2 35.1-33.4 2.4-2.2 3.8-5.1 4-8.3 0.3-0.8 0.7-1.7 1-2.5h-1c-0.2-6.8-5.9-12.2-12.8-12.2-6.6 0-12.1 5-12.7 11.6h-0.2c-9.9 12.4-23 21.1-39.2 27.3-16.2 6.2-35.6 10.2-58.2 10.2-23.4 0-42.8-4.6-61-12-17.9-7.2-33-19.9-43.2-36.2-10-16.1-15-33.3-15-53 0-20.2 5.1-39.6 14.1-58.3 8.7-18.3 22.8-33.4 40.4-43.4 17.8-10.3 38.2-15.6 63.7-15.6 30.1 0 53.6 7.9 70.4 23.3 16.8 15.4 21.8 34.6 21.8 57.5 0 12.8-1.6 25.1-7.5 37-5.9 11.9-11.7 18.4-21.3 25.5-7.1 5.4-23.1 11.7-27.7 11.7-1.5 0-2.8-0.6-3.9-1.8-1.1-1.1-1.6-2.9-1.6-5.2 0.3-4.3 1-8.6 2-12.9l21-80.3c1-1.8 1.8-3.7 1.8-5.9l-0.1-0.6 0.1-0.4h-0.1v-0.1c0-6.7-5.6-12.2-12.4-12.2-3.3 0-6.4 1.2-8.8 3.5-2.3 2.3-3.7 5.4-3.7 8.7l0.1 1.1c0 0.8 0.3 1.5 0.5 2.2l-1.3 4.7c-8-12.7-26.8-20.5-43.7-20.5-14.3 0-35.7 9.9-50.3 32.2-10.8 17.1-17 36.7-17.8 56.8-0.6 17.7 4.7 33.4 15 44 10.3 10.6 23 13.7 30.9 13.7 14.5 0 27.4-5.3 38.5-15.9 1.1 4.8 3.9 9 7.9 11.8 3.9 2.7 9.8 4.1 17.7 4.1 29.1 0 55.9-15.2 70.7-35.6 12.7-17.3 19.8-40.6 19.8-64.3 0-19.9-3.2-38.3-13-55.1-9.8-16.8-22.4-29.8-40.9-38.9-18.5-9.1-39.6-13.7-63.4-13.7-28 0-53 5.7-74.8 17-21.8 11.3-39 28.3-51.5 50.8-12.6 22.6-18.9 46.9-18.9 73.1-0.2 23.1 5.5 45.8 16.6 66.1 11.2 20.9 29 37.4 50.6 47.2 22.7 10.4 49.5 15.6 80.7 15.6 32 0 59.3-6.1 81.6-18.4zM530 368.6c-3.7 10.9-8 19.2-13 24.9-3.5 4-7.1 6.9-10.6 8.8-4.7 2.6-8.2 4.6-13.6 4.6-7.2 0-16.3-2.8-21.1-8.4-4.9-5.6-7.3-14.3-7.3-26.1 0-8.8 4.6-19 8.1-30.4 3.5-11.4 8.7-17.2 15.6-23.4 6.9-6.2 13.2-7.9 21.3-7.9 7.6 0 15.6 2.2 20.5 7.8 5 5.6 8.1 10 8.1 20.5 0.1 9.3-4.4 18.7-8 29.6z" fill="#005BFF"></path><path d="M878.1 438.1c0-0.2-0.1-0.3-0.1-0.4-8.7-30.2-37.2-44.3-62.8-57l-0.4-0.2-54.6-24.4V137l-497.4 2.5V356l-54.2 24.2c-31.1 12.3-66.7 32.3-66.7 77.5v345.1c0 41 33.4 74.4 74.4 74.4h590c41 0 74.4-33.4 74.4-74.4V457.7c0-7.2-0.9-13.7-2.6-19.6zM760.2 400l37.6 16.8c16.2 8 26.5 13.9 33 19.4l-70.6 38.2V400z m-457.4-31.4V179.3l417.4-2.1V496l-199 107.7c-6.1 3.3-13.5 3.3-19.6 0L302.8 496.2V368.6z m-40 31.2v74.8L191 435.7c6.2-6.1 71.8-35.9 71.8-35.9z m577.9 403c0 19-15.4 34.4-34.4 34.4h-590c-19 0-34.4-15.4-34.4-34.4V476.3L482.4 639c9 4.9 18.9 7.3 28.9 7.3 9.9 0 19.8-2.4 28.9-7.3l300.5-162.7v326.5z" fill="#005BFF"></path></g></svg></a>
+                        <a href="https://wa.me/917009578036" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --> <path fill-rule="evenodd" clip-rule="evenodd" d="M16 31C23.732 31 30 24.732 30 17C30 9.26801 23.732 3 16 3C8.26801 3 2 9.26801 2 17C2 19.5109 2.661 21.8674 3.81847 23.905L2 31L9.31486 29.3038C11.3014 30.3854 13.5789 31 16 31ZM16 28.8462C22.5425 28.8462 27.8462 23.5425 27.8462 17C27.8462 10.4576 22.5425 5.15385 16 5.15385C9.45755 5.15385 4.15385 10.4576 4.15385 17C4.15385 19.5261 4.9445 21.8675 6.29184 23.7902L5.23077 27.7692L9.27993 26.7569C11.1894 28.0746 13.5046 28.8462 16 28.8462Z" fill="#BFC8D0"></path> <path d="M28 16C28 22.6274 22.6274 28 16 28C13.4722 28 11.1269 27.2184 9.19266 25.8837L5.09091 26.9091L6.16576 22.8784C4.80092 20.9307 4 18.5589 4 16C4 9.37258 9.37258 4 16 4C22.6274 4 28 9.37258 28 16Z" fill="url(#paint0_linear_87_7264)"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M16 30C23.732 30 30 23.732 30 16C30 8.26801 23.732 2 16 2C8.26801 2 2 8.26801 2 16C2 18.5109 2.661 20.8674 3.81847 22.905L2 30L9.31486 28.3038C11.3014 29.3854 13.5789 30 16 30ZM16 27.8462C22.5425 27.8462 27.8462 22.5425 27.8462 16C27.8462 9.45755 22.5425 4.15385 16 4.15385C9.45755 4.15385 4.15385 9.45755 4.15385 16C4.15385 18.5261 4.9445 20.8675 6.29184 22.7902L5.23077 26.7692L9.27993 25.7569C11.1894 27.0746 13.5046 27.8462 16 27.8462Z" fill="white"></path> <path d="M12.5 9.49989C12.1672 8.83131 11.6565 8.8905 11.1407 8.8905C10.2188 8.8905 8.78125 9.99478 8.78125 12.05C8.78125 13.7343 9.52345 15.578 12.0244 18.3361C14.438 20.9979 17.6094 22.3748 20.2422 22.3279C22.875 22.2811 23.4167 20.0154 23.4167 19.2503C23.4167 18.9112 23.2062 18.742 23.0613 18.696C22.1641 18.2654 20.5093 17.4631 20.1328 17.3124C19.7563 17.1617 19.5597 17.3656 19.4375 17.4765C19.0961 17.8018 18.4193 18.7608 18.1875 18.9765C17.9558 19.1922 17.6103 19.083 17.4665 19.0015C16.9374 18.7892 15.5029 18.1511 14.3595 17.0426C12.9453 15.6718 12.8623 15.2001 12.5959 14.7803C12.3828 14.4444 12.5392 14.2384 12.6172 14.1483C12.9219 13.7968 13.3426 13.254 13.5313 12.9843C13.7199 12.7145 13.5702 12.305 13.4803 12.05C13.0938 10.953 12.7663 10.0347 12.5 9.49989Z" fill="white"></path> <defs> <linearGradient id="paint0_linear_87_7264" x1="26.5" y1="7" x2="4" y2="28" gradientUnits="userSpaceOnUse"> <stop stop-color="#5BD066"></stop> <stop offset="1" stop-color="#27B43E"></stop> </linearGradient> </defs> </g></svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom"><span>© 2026 Pankaj Dev. All rights reserved.</span><span>Shopify &nbsp; | &nbsp; Neto / Maropost &nbsp; | &nbsp; BigCommerce &nbsp; | &nbsp; WordPress &nbsp; | &nbsp; Figma</span></div>
         </div>
-      </div>
-    </section>
+    </footer>
 
-    <section class="platform-ribbon" aria-label="Platforms">
-      <div class="container platform-inner">
-        <div class="platform-label">Platforms<br> I Work With</div>
-        <div class="platform-logo"><span class="logo-symbol shopify-symbol">♟</span><span>Shopify<small>Store Design &amp; Development</small></span></div>
-        <div class="platform-logo"><span class="logo-symbol neto-symbol">neto</span><span>Neto / Maropost<small>Development &amp; Customisation</small></span></div>
-        <div class="platform-logo"><span class="logo-symbol wp-symbol">W</span><span>WordPress<small>Websites &amp; WooCommerce</small></span></div>
-        <div class="platform-logo"><span class="logo-symbol big-symbol">◢BIG</span><span>BigCommerce<small>Store Setup &amp; Customisation</small></span></div>
-      </div>
-    </section>
+    <script>
+        // Mobile navigation
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        menuToggle.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+            menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+            menuToggle.textContent = isOpen ? '×' : '☰';
+        });
+        navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.textContent = '☰';
+        }));
 
-    <section class="section services-section" id="services">
-      <div class="container">
-        <div class="section-heading"><span class="section-kicker">Our Services</span><h2>Complete Ecommerce &amp; Web Development Services</h2><p>From design to deployment, I provide everything you need to build, customise and grow your online business.</p></div>
-        <div class="service-grid">
-          <article class="service-card"><div class="service-icon green">S</div><div><h3>Shopify Development</h3><p>Complete store setup, theme customisation, custom sections, app integrations and performance optimisation.</p><a href="#contact">Learn More →</a></div></article>
-          <article class="service-card"><div class="service-icon blue">n</div><div><h3>Neto / Maropost Development</h3><p>Store customisation, custom development, pickslip designs, integrations and workflow customisation.</p><a href="#contact">Learn More →</a></div></article>
-          <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div><div><h3>WordPress Development</h3><p>Business websites, custom themes, WooCommerce stores and plugin integrations.</p><a href="#contact">Learn More →</a></div></article>
-          <article class="service-card"><div class="service-icon">◢</div><div><h3>BigCommerce Development</h3><p>Complete store design, theme customisation, feature development and third-party integrations.</p><a href="#contact">Learn More →</a></div></article>
-          <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24"><path d="M8 3a4 4 0 0 0 0 8h4V3H8ZM16 3a4 4 0 0 1 0 8h-4V3h4ZM8 13a4 4 0 1 0 4 4v-4H8ZM16 13h-4v4a4 4 0 1 0 4-4Z"/></svg></div><div><h3>Figma Design (UI/UX)</h3><p>Modern UI/UX designs, store layouts, wireframes and complete website mockups before development.</p><a href="#contact">Learn More →</a></div></article>
-          <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24"><path d="m8 5-7 7 7 7M16 5l7 7-7 7M14 3l-4 18"/></svg></div><div><h3>Custom CSS &amp; JS</h3><p>Custom styling, advanced UI interactions, feature enhancements and custom JavaScript functionality.</p><a href="#contact">Learn More →</a></div></article>
-          <article class="service-card"><div class="service-icon blue"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/></svg></div><div><h3>Pickslip &amp; Order Templates</h3><p>Professional Neto/Maropost pickslip designs and DecoNetwork order, invoice and packing templates.</p><a href="#contact">Learn More →</a></div></article>
-          <article class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></svg></div><div><h3>Custom Solutions</h3><p>Integrations, automation, performance fixes, bug solving and custom business workflows.</p><a href="#contact">Learn More →</a></div></article>
-        </div>
-      </div>
-    </section>
+        // Project carousel: rotate cards and keep the visual dots in sync.
+        const projectGrid = document.getElementById('projectGrid');
+        const dots = [...document.querySelectorAll('#projectDots button')];
+        let projectIndex = 0;
 
-    <section class="process-section" id="process">
-      <div class="container process-panel">
-        <div class="process-heading"><span class="section-kicker">Our Process</span><h2>From Design to Live — A Clear &amp; Simple Process</h2></div>
-        <div class="process-grid">
-          <div class="process-step"><div class="process-icon"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 10h5M10.5 7.5v5"/></svg></div><h3>1. Discovery</h3><p>Understand your goals, requirements and business needs.</p></div>
-          <div class="process-step"><div class="process-icon"><svg viewBox="0 0 24 24"><path d="m4 20 4.5-1 10.9-10.9a2.1 2.1 0 0 0-3-3L5.5 16 4 20Z"/><path d="m14.5 6.5 3 3"/></svg></div><h3>2. Figma Design</h3><p>Create a high-quality design in Figma for your review.</p></div>
-          <div class="process-step"><div class="process-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></div><h3>3. Review &amp; Approval</h3><p>Share the design, collect feedback and make requested changes before development.</p></div>
-          <div class="process-step"><div class="process-icon"><svg viewBox="0 0 24 24"><path d="m8 5-7 7 7 7M16 5l7 7-7 7M14 3l-4 18"/></svg></div><h3>4. Development</h3><p>Build and implement the approved design with clean, responsive code.</p></div>
-          <div class="process-step"><div class="process-icon"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L20 6"/><path d="M12 22a10 10 0 1 0-10-10"/></svg></div><h3>5. Final Launch</h3><p>Test, deploy and provide support to keep everything running smoothly.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="work-section" id="work">
-      <div class="container">
-        <div class="work-head">
-          <div class="section-heading"><span class="section-kicker">Recent Work</span><h2>Selected Projects</h2><p>A few visual concepts showing the types of ecommerce experiences I can create.</p></div>
-          <div class="work-controls"><button class="round-btn" id="projectPrev" type="button" aria-label="Previous project">‹</button><button class="round-btn" id="projectNext" type="button" aria-label="Next project">›</button></div>
-        </div>
-        <div class="project-grid" id="projectGrid">
-          <article class="project-card"><img src="assets/project-dkm.webp" alt="Fishing and outdoor ecommerce storefront concept" loading="lazy"><div class="project-info"><h3>DKM Fishing — Redesign Concept</h3><div class="project-tags"><span>Neto / Maropost</span><span>Store Redesign</span></div></div></article>
-          <article class="project-card"><img src="assets/project-kitchen.webp" alt="Cake decorating ecommerce storefront concept" loading="lazy"><div class="project-info"><h3>Kitchen Domain — Redesign Concept</h3><div class="project-tags"><span>Neto / Maropost</span><span>UI / UX</span></div></div></article>
-          <article class="project-card"><img src="assets/project-outdoor.webp" alt="Outdoor and camping ecommerce storefront concept" loading="lazy"><div class="project-info"><h3>Outdoor Store — UI Concept</h3><div class="project-tags"><span class="green">Shopify</span><span>Custom Theme</span></div></div></article>
-          <article class="project-card"><img src="assets/project-marine.webp" alt="Marine parts and accessories storefront concept" loading="lazy"><div class="project-info"><h3>Whitsunday Marine — UI Concept</h3><div class="project-tags"><span>Neto</span><span>Product Experience</span></div></div></article>
-        </div>
-        <div class="project-dots" id="projectDots" aria-label="Project carousel position"><button class="active" aria-label="Project group 1"></button><button aria-label="Project group 2"></button><button aria-label="Project group 3"></button><button aria-label="Project group 4"></button></div>
-        <p class="portfolio-disclaimer" style="text-align:center;color:#77859f;font-size:8px;margin:7px 0 0">These thumbnails are illustrative design concepts, not claims of completed client redesigns.</p>
-      </div>
-    </section>
-
-    <section class="why-section" id="about">
-      <div class="container why-grid">
-        <div class="why-copy"><span class="micro-label">Why Work With Me</span><h2>A Reliable Development Partner for Your Business</h2><ul class="why-list"><li>6+ years of real ecommerce development experience</li><li>End-to-end service from design to implementation</li><li>Figma-first design with approval before development</li><li>Clean, scalable and user-friendly solutions</li><li>Timely delivery and clear communication</li><li>Ongoing support and maintenance</li></ul></div>
-        <div class="proof-grid">
-          <div class="proof-item"><span class="proof-icon"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v9a5 5 0 0 1-10 0V4Z"/><path d="M7 7H4v3a4 4 0 0 0 4 4M17 7h3v3a4 4 0 0 1-4 4"/></svg></span><span><strong>6+</strong><small>Years Experience</small></span></div>
-          <div class="proof-item"><span class="proof-icon"><svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></svg></span><span><strong>Figma</strong><small>Design First</small></span></div>
-          <div class="proof-item"><span class="proof-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 7 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8M18 15a6 6 0 0 1 4 5"/></svg></span><span><strong>Multi</strong><small>Platform Expertise</small></span></div>
-          <div class="proof-item"><span class="proof-icon"><svg viewBox="0 0 24 24"><path d="M4 14a8 8 0 1 1 16 0v4a2 2 0 0 1-2 2h-2v-6h4M4 14v6h4v-6H4Z"/><path d="M12 22h3"/></svg></span><span><strong>Ongoing</strong><small>Support &amp; Maintenance</small></span></div>
-        </div>
-        <div class="tools-wrap"><span class="micro-label">Tools &amp; Technologies</span><div class="tools-grid">
-          <div class="tool"><span class="tool-mark figma">●</span>Figma</div><div class="tool"><span class="tool-mark vscode">⌘</span>VS Code</div><div class="tool"><span class="tool-mark github">◉</span>GitHub</div><div class="tool"><span class="tool-mark html">5</span>HTML</div><div class="tool"><span class="tool-mark css">3</span>CSS</div><div class="tool"><span class="tool-mark js">JS</span>JavaScript</div>
-        </div></div>
-      </div>
-    </section>
-
-    <section class="feedback-section" aria-label="Client feedback area">
-      <div class="container"><div class="feedback-box"><div class="quote-mark">“</div><div class="feedback-copy"><b>Client Feedback</b>This space is reserved for genuine client feedback. After a project is completed, an approved client review can be featured here.</div><div class="feedback-divider"></div><div class="avatar" aria-hidden="true">☺</div><div class="feedback-source"><strong>Client Review</strong><small>Shared with permission</small></div></div></div>
-    </section>
-
-    <section class="cta-section" id="contact">
-      <div class="container"><div class="cta"><div class="cta-left"><div class="cta-icon" aria-hidden="true">➤</div><div><h2>Let’s Work Together</h2><p>Have a project in mind? Get in touch and let’s build something great for your business.</p></div></div><a class="btn btn-white" href="mailto:pnkajkumar545@gmail.com?subject=Ecommerce%20Project%20Enquiry">Get a Quote Now <span class="arrow">→</span></a></div></div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark">&lt;/&gt;</span><span><span class="brand-title">Sahil Dev</span><span class="brand-sub">Ecommerce &amp; Web Solutions</span></span></a><p>Ecommerce design, development and custom solutions for Shopify, Neto/Maropost, BigCommerce, WordPress and more.</p></div>
-        <div class="footer-col"><h3>Quick Links</h3><div class="footer-links" style="grid-template-columns:1fr"><a href="#home">Home</a><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></div></div>
-        <div class="footer-col"><h3>Services</h3><div class="footer-links"><a href="#services">Shopify Development</a><a href="#services">Figma Design</a><a href="#services">Neto / Maropost</a><a href="#services">Pickslip Designs</a><a href="#services">WordPress Development</a><a href="#services">DecoNetwork Templates</a><a href="#services">BigCommerce Development</a><a href="#services">Custom CSS &amp; JS</a><a href="#services">Landing Pages</a></div></div>
-        <div class="footer-col footer-contact"><h3>Get in Touch</h3><a href="mailto:pnkajkumar545@gmail.com"><span class="mini-icon">✉</span>pnkajkumar545@gmail.com</a><a href="tel:+917009578036"><span class="mini-icon">☎</span>+91 70095 78036</a><div class="footer-social"><a href="mailto:pnkajkumar545@gmail.com" aria-label="Email">✉</a><a href="https://wa.me/917009578036" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a></div></div>
-      </div>
-      <div class="footer-bottom"><span>© 2026 Sahil Dev. All rights reserved.</span><span>Shopify &nbsp; | &nbsp; Neto / Maropost &nbsp; | &nbsp; BigCommerce &nbsp; | &nbsp; WordPress &nbsp; | &nbsp; Figma</span></div>
-    </div>
-  </footer>
-
-  <script>
-    // Mobile navigation
-    const menuToggle=document.getElementById('menuToggle');
-    const navLinks=document.getElementById('navLinks');
-    menuToggle.addEventListener('click',()=>{
-      const isOpen=navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded',String(isOpen));
-      menuToggle.setAttribute('aria-label',isOpen?'Close menu':'Open menu');
-      menuToggle.textContent=isOpen?'×':'☰';
-    });
-    navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
-      navLinks.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';
-    }));
-
-    // Project carousel: rotate cards and keep the visual dots in sync.
-    const projectGrid=document.getElementById('projectGrid');
-    const dots=[...document.querySelectorAll('#projectDots button')];
-    let projectIndex=0;
-    function rotateProjects(direction){
-      if(window.matchMedia('(max-width: 650px)').matches){
-        const cards=[...projectGrid.children];
-        projectIndex=(projectIndex+direction+cards.length)%cards.length;
-        cards[projectIndex].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});
-      } else {
-        const cards=[...projectGrid.children];
-        if(direction>0) projectGrid.append(cards[0]); else projectGrid.prepend(cards[cards.length-1]);
-        projectIndex=(projectIndex+direction+cards.length)%cards.length;
-      }
-      dots.forEach((dot,i)=>dot.classList.toggle('active',i===projectIndex));
-    }
-    document.getElementById('projectNext').addEventListener('click',()=>rotateProjects(1));
-    document.getElementById('projectPrev').addEventListener('click',()=>rotateProjects(-1));
-    dots.forEach((dot,i)=>dot.addEventListener('click',()=>{
-      const direction=i-projectIndex;
-      const count=Math.abs(direction);
-      for(let n=0;n<count;n++) rotateProjects(direction>0?1:-1);
-    }));
-  </script>
+        function rotateProjects(direction) {
+            if (window.matchMedia('(max-width: 650px)').matches) {
+                const cards = [...projectGrid.children];
+                projectIndex = (projectIndex + direction + cards.length) % cards.length;
+                cards[projectIndex].scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'nearest',
+                    inline: 'start'
+                });
+            } else {
+                const cards = [...projectGrid.children];
+                if (direction > 0) projectGrid.append(cards[0]);
+                else projectGrid.prepend(cards[cards.length - 1]);
+                projectIndex = (projectIndex + direction + cards.length) % cards.length;
+            }
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === projectIndex));
+        }
+        document.getElementById('projectNext').addEventListener('click', () => rotateProjects(1));
+        document.getElementById('projectPrev').addEventListener('click', () => rotateProjects(-1));
+        dots.forEach((dot, i) => dot.addEventListener('click', () => {
+            const direction = i - projectIndex;
+            const count = Math.abs(direction);
+            for (let n = 0; n < count; n++) rotateProjects(direction > 0 ? 1 : -1);
+        }));
+    </script>
 </body>
+
 </html>
